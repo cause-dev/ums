@@ -1019,17 +1019,8 @@
   .um\:h-\[1em\] {
     height: 1em;
   }
-  .um\:h-dvh {
-    height: 100dvh;
-  }
   .um\:min-h-dvh {
     min-height: 100dvh;
-  }
-  .um\:min-h-full {
-    min-height: 100%;
-  }
-  .um\:min-h-screen {
-    min-height: 100vh;
   }
   .um\:w-5 {
     width: calc(var(--um-spacing) * 5);
@@ -1051,9 +1042,6 @@
   }
   .um\:flex-col {
     flex-direction: column;
-  }
-  .um\:flex-row {
-    flex-direction: row;
   }
   .um\:items-center {
     align-items: center;
