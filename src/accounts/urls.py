@@ -3,6 +3,7 @@ from django.urls import path
 from .views import (
     PermissionDeniedView,
     ProfileView,
+    RolesView,
     UserFieldInputView,
     UserFieldUpdateView,
     UserFieldView,
@@ -32,4 +33,5 @@ urlpatterns = [
         PermissionDeniedView.as_view(),
         name="four_zero_three",
     ),
+    path("roles/", RolesView.as_view(), name="user_roles"),
 ]

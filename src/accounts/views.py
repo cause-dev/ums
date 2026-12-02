@@ -178,3 +178,9 @@ class PermissionDeniedView(TemplateView):
     def render_to_response(self, context, **response_kwargs):
         response_kwargs["status"] = 403
         return super().render_to_response(context, **response_kwargs)
+
+
+class RolesView(LoginRequiredMixin, ListView):
+    model = User
+    template_name = "accounts/roles/roles.html"
+    context_object_name = "users"
