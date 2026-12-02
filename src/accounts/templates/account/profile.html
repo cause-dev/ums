@@ -31,9 +31,44 @@
 
     {% partialdef field-display %}
         <div hx-target="this" hx-swap="outerHTML" class="um:mb-2">
-            <strong>{{ label }}:</strong>
-            <span>{{ field_value }}</span>
-            <button hx-get="{% url 'user_input_field' object.pk field_name %}">Edit</button>
+            <div class="um:mb-2 um:text-lg">{{ label }}:</div>
+            <div class="um:w-96 um:rounded um:border um:bg-base um:p-1 um:shadow">
+                <div class="um:flex um:items-center um:justify-between">
+                    <div class="um:ml-2 um:text-base-content">{{ field_value }}</div>
+                    <button
+                        type="button"
+                        hx-get="{% url 'user_input_field' object.pk field_name %}"
+                        class="um:ums-btn um:ums-btn-accent um:rounded um:bg-gray-200 um:px-6 um:py-2 um:font-medium um:hover:bg-gray-300"
+                    >
+                        Edit
+                    </button>
+                </div>
+
+                <!-- container after clicked "EDIT" -->
+                <!--<div x-show="open" class="um:flex um:items-center um:justify-between">
+                    <input
+                        type="text"
+                        class="mr-4 w-full rounded border bg-gray-100 p-2 focus:border-blue-500 focus:outline-none"
+                        value="Hafiz Haziq"
+                    >
+
+                    <div class="flex items-center justify-center space-x-2">
+                        <button
+                            type="button"
+                            @click="open = false"
+                            class="btn rounded bg-gray-200 px-4 py-2 font-medium hover:bg-gray-300"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="button"
+                            class="btn rounded bg-blue-500 px-4 py-2 font-medium text-white hover:bg-blue-600"
+                        >
+                            Save
+                        </button>
+                    </div>
+                </div>-->
+            </div>
         </div>
     {% endpartialdef field-display %}
 

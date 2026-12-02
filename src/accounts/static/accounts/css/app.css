@@ -3,16 +3,27 @@
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
+    --um-color-yellow-500: oklch(79.5% 0.184 86.047);
+    --um-color-yellow-600: oklch(68.1% 0.162 75.834);
     --um-color-blue-100: oklch(93.2% 0.032 255.585);
+    --um-color-gray-200: oklch(92.8% 0.006 264.531);
+    --um-color-gray-300: oklch(87.2% 0.01 258.338);
     --um-color-zinc-200: oklch(92% 0.004 286.32);
+    --um-color-white: #fff;
     --um-spacing: 0.25rem;
     --um-text-sm: 0.875rem;
     --um-text-sm--line-height: calc(1.25 / 0.875);
+    --um-text-lg: 1.125rem;
+    --um-text-lg--line-height: calc(1.75 / 1.125);
     --um-text-xl: 1.25rem;
     --um-text-xl--line-height: calc(1.75 / 1.25);
     --um-font-weight-medium: 500;
     --um-font-weight-semibold: 600;
     --um-font-weight-bold: 700;
+    --um-radius-xl: 0.75rem;
+    --um-radius-3xl: 1.5rem;
+    --um-default-transition-duration: 150ms;
+    --um-default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 @layer utilities {
@@ -989,6 +1000,9 @@
   .um\:mb-4 {
     margin-bottom: calc(var(--um-spacing) * 4);
   }
+  .um\:ml-2 {
+    margin-left: calc(var(--um-spacing) * 2);
+  }
   @layer daisyui.l1.l2.l3 {
     .um\:ums-navbar-end {
       display: inline-flex;
@@ -1095,6 +1109,9 @@
   .um\:min-h-dvh {
     min-height: 100dvh;
   }
+  .um\:min-h-screen {
+    min-height: 100vh;
+  }
   .um\:w-2 {
     width: calc(var(--um-spacing) * 2);
   }
@@ -1115,6 +1132,9 @@
   }
   .um\:w-52 {
     width: calc(var(--um-spacing) * 52);
+  }
+  .um\:w-96 {
+    width: calc(var(--um-spacing) * 96);
   }
   .um\:w-full {
     width: 100%;
@@ -1139,6 +1159,9 @@
   }
   .um\:items-center {
     align-items: center;
+  }
+  .um\:justify-between {
+    justify-content: space-between;
   }
   .um\:justify-center {
     justify-content: center;
@@ -1173,11 +1196,17 @@
       padding-block: calc(0.25rem * 2);
     }
   }
+  .um\:rounded {
+    border-radius: 0.25rem;
+  }
   .um\:rounded-box {
     border-radius: var(--radius-box);
   }
   .um\:rounded-full {
     border-radius: calc(infinity * 1px);
+  }
+  .um\:rounded-xl {
+    border-radius: var(--um-radius-xl);
   }
   .um\:border {
     border-style: var(--tw-border-style);
@@ -1218,6 +1247,15 @@
   .um\:bg-base-200 {
     background-color: var(--color-base-200);
   }
+  .um\:bg-gray-200 {
+    background-color: var(--um-color-gray-200);
+  }
+  .um\:bg-white {
+    background-color: var(--um-color-white);
+  }
+  .um\:bg-yellow-500 {
+    background-color: var(--um-color-yellow-500);
+  }
   @layer daisyui.l1.l2.l3 {
     .um\:ums-btn-ghost {
       --ums-btn-bg: #0000;
@@ -1231,8 +1269,26 @@
   .um\:stroke-current {
     stroke: currentcolor;
   }
+  .um\:p-1 {
+    padding: var(--um-spacing);
+  }
   .um\:p-2 {
     padding: calc(var(--um-spacing) * 2);
+  }
+  .um\:p-2\.5 {
+    padding: calc(var(--um-spacing) * 2.5);
+  }
+  .um\:px-4 {
+    padding-inline: calc(var(--um-spacing) * 4);
+  }
+  .um\:px-6 {
+    padding-inline: calc(var(--um-spacing) * 6);
+  }
+  .um\:py-1 {
+    padding-block: var(--um-spacing);
+  }
+  .um\:py-2 {
+    padding-block: calc(var(--um-spacing) * 2);
   }
   .um\:py-12 {
     padding-block: calc(var(--um-spacing) * 12);
@@ -1242,6 +1298,10 @@
   }
   .um\:text-right {
     text-align: right;
+  }
+  .um\:text-lg {
+    font-size: var(--um-text-lg);
+    line-height: var(--tw-leading, var(--um-text-lg--line-height));
   }
   .um\:text-sm {
     font-size: var(--um-text-sm);
@@ -1285,6 +1345,9 @@
   .um\:text-primary {
     color: var(--color-primary);
   }
+  .um\:text-white {
+    color: var(--um-color-white);
+  }
   .um\:no-underline {
     text-decoration-line: none;
   }
@@ -1309,7 +1372,21 @@
     --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .um\:transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--um-default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--um-default-transition-duration));
+  }
+  .um\:duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
   @layer daisyui.l1.l2 {
+    .um\:ums-btn-accent {
+      --ums-btn-color: var(--color-accent);
+      --ums-btn-fg: var(--color-accent-content);
+      --ums-btn-soft-bg: initial;
+    }
     .um\:ums-btn-primary {
       --ums-btn-color: var(--color-primary);
       --ums-btn-fg: var(--color-primary-content);
@@ -1317,6 +1394,17 @@
     }
     .um\:ums-toggle-accent:checked, .um\:ums-toggle-accent[aria-checked="true"] {
       --ums-input-color: var(--color-accent);
+    }
+  }
+  @media (hover: hover) {
+    .um\:hover\:rounded-3xl:hover {
+      border-radius: var(--um-radius-3xl);
+    }
+    .um\:hover\:bg-gray-300:hover {
+      background-color: var(--um-color-gray-300);
+    }
+    .um\:hover\:bg-yellow-600:hover {
+      background-color: var(--um-color-yellow-600);
     }
   }
   @media (width >= 64rem) {
@@ -1708,6 +1796,10 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1727,6 +1819,7 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-duration: initial;
     }
   }
 }
