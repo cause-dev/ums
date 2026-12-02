@@ -3,6 +3,7 @@ from typing import cast
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.forms import modelform_factory
 from django.shortcuts import render
+from django.utils.decorators import method_decorator
 from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 from django.views.generic.detail import SingleObjectMixin
@@ -181,13 +182,9 @@ class PermissionDeniedView(TemplateView):
         return super().render_to_response(context, **response_kwargs)
 
 
+@method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
 class RolesView(LoginRequiredMixin, ListView):
     model = User
     template_name = "accounts/roles/roles.html"
     queryset = User.objects.all().prefetch_related("groups")
     context_object_name = "users"
-
-    @role_required("Admin", "Manager")
-    def dispatch(self, request, *args, **kwargs):
-        # Custom dispatch logic
-        return super().dispatch(request, *args, **kwargs)
