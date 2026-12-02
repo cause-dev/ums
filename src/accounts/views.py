@@ -9,6 +9,7 @@ from django.views.generic.detail import SingleObjectMixin
 
 from accounts.mixins import get_field_name
 from accounts.models import User
+from accounts.permissions import role_required
 from accounts.selectors import get_user_list
 
 
@@ -183,4 +184,10 @@ class PermissionDeniedView(TemplateView):
 class RolesView(LoginRequiredMixin, ListView):
     model = User
     template_name = "accounts/roles/roles.html"
+    queryset = User.objects.all().prefetch_related("groups")
     context_object_name = "users"
+
+    @role_required("Admin", "Manager")
+    def dispatch(self, request, *args, **kwargs):
+        # Custom dispatch logic
+        return super().dispatch(request, *args, **kwargs)
