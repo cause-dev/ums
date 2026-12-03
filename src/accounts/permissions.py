@@ -10,18 +10,21 @@ from accounts.constants import DEFAULT_ROLE_NAMES
 from accounts.models import User
 
 
-def has_role(user: User | AnonymousUser, role: str) -> bool:
+def has_role(user: User | AnonymousUser, *roles: str) -> bool:
     if not user.is_authenticated:
         return False
 
-    if role not in DEFAULT_ROLE_NAMES:
+    if user.is_superuser:
+        return True
+
+    if len(roles) == 0 or not all(item in DEFAULT_ROLE_NAMES for item in roles):
         return False
 
-    return user.groups.filter(name=role).exists()
+    return user.groups.filter(name__in=roles).exists()
 
 
-def role_required(role: str):
-    if role not in DEFAULT_ROLE_NAMES:
+def role_required(*roles: str):
+    if len(roles) == 0 or not all(item in DEFAULT_ROLE_NAMES for item in roles):
         raise ValueError("Please use a valid role.")
 
     def decorator(view_func):
@@ -29,7 +32,7 @@ def role_required(role: str):
         def wrapper(request, *args, **kwargs):
             if not request.user.is_authenticated:
                 return not_authenticated_response(request)
-            if not has_role(request.user, role):
+            if not has_role(request.user, *roles):
                 return permission_denied_response(request)
             return view_func(request, *args, **kwargs)
 

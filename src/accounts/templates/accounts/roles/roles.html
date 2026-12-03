@@ -1,0 +1,127 @@
+{% extends "account/base.html" %}
+{% block title %}
+    Roles - UMS
+{% endblock title %}
+
+{% block content %}
+    <div class="ums-card ums-bg-base-100 um:shadow-xl um:border um:border-base-200">
+        <div class="um:overflow-x-auto">
+            <table class="ums-table ums-table-zebra um:w-full">
+                <thead class="ums-bg-base-200/50">
+                    <tr>
+                        <th>
+                            <label>
+                                <input type="checkbox" class="ums-checkbox ums-checkbox-sm">
+                            </label>
+                        </th>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th class="um:text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr class="ums-hover">
+                            <th>
+                                <label>
+                                    <input type="checkbox" class="ums-checkbox ums-checkbox-sm" value="{{ user.id }}">
+                                </label>
+                            </th>
+                            <td>
+                                <div class="um:flex um:items-center um:gap-3">
+                                    <div class="ums-avatar ums-placeholder">
+                                        <div class="um:w-10 um:h-10 um:rounded-full ums-bg-neutral ums-text-neutral-content">
+                                            <span class="um:text-sm um:font-medium">
+                                                {{ user.display_name|default:user.username|slice:":2"|upper }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="um:font-bold um:flex um:items-center um:gap-1.5">
+                                            <span
+                                            >{{ user.display_name|default:user.get_full_name|default:user.username }}</span>
+                                            {% if user.is_verified %}
+                                                <span class="ums-tooltip" data-tip="Verified">
+                                                    <svg
+                                                        xmlns="http://w3.org"
+                                                        class="um:h-4 um:w-4 um:text-info"
+                                                        viewBox="0 0 20 20"
+                                                        fill="currentColor"
+                                                    >
+                                                        <path
+                                                            fill-rule="evenodd"
+                                                            d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                            clip-rule="evenodd"
+                                                        />
+                                                    </svg>
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                        <div class="um:text-sm um:opacity-60">
+                                            @{{ user.username }}{% if user.email %} &middot; {{ user.email }}{% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if user.is_superuser %}
+                                    <span class="ums-badge ums-badge-primary ums-badge-sm">Super Admin</span>
+                                {% elif user.is_staff %}
+                                    <span class="ums-badge ums-badge-secondary ums-badge-sm">Staff</span>
+                                {% else %}
+                                    <span class="ums-badge ums-badge-ghost ums-badge-sm">Member</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.is_active %}
+                                    <div class="um:flex um:items-center um:gap-2">
+                                        <span class="um:w-2 um:h-2 um:rounded-full ums-bg-success"></span>
+                                        <span class="um:text-sm">Active</span>
+                                    </div>
+                                {% else %}
+                                    <div class="um:flex um:items-center um:gap-2">
+                                        <span class="um:w-2 um:h-2 um:rounded-full ums-bg-error"></span>
+                                        <span class="um:text-sm um:opacity-60">Inactive</span>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td class="um:text-sm um:opacity-75">
+                                {{ user.date_joined|date:"M d, Y" }}
+                            </td>
+                            <td class="um:text-right">
+                                <div class="ums-dropdown ums-dropdown-end">
+                                    <div tabindex="0" role="button" class="ums-btn ums-btn-ghost ums-btn-xs">
+                                        <svg
+                                            xmlns="http://w3.org"
+                                            class="um:h-5 um:w-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                                            />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="um:text-center um:py-12">
+                                <div class="um:flex um:flex-col um:items-center um:justify-center um:opacity-60">
+                                    <p class="um:font-semibold">No users found</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock content %}

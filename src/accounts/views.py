@@ -3,12 +3,14 @@ from typing import cast
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.forms import modelform_factory
 from django.shortcuts import render
+from django.utils.decorators import method_decorator
 from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 from django.views.generic.detail import SingleObjectMixin
 
 from accounts.mixins import get_field_name
 from accounts.models import User
+from accounts.permissions import role_required
 from accounts.selectors import get_user_list
 
 
@@ -178,3 +180,11 @@ class PermissionDeniedView(TemplateView):
     def render_to_response(self, context, **response_kwargs):
         response_kwargs["status"] = 403
         return super().render_to_response(context, **response_kwargs)
+
+
+@method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
+class RolesView(LoginRequiredMixin, ListView):
+    model = User
+    template_name = "accounts/roles/roles.html"
+    queryset = User.objects.all().prefetch_related("groups")
+    context_object_name = "users"
