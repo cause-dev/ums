@@ -186,5 +186,7 @@ class PermissionDeniedView(TemplateView):
 class RolesView(LoginRequiredMixin, ListView):
     model = User
     template_name = "accounts/roles/roles.html"
-    queryset = User.objects.all().prefetch_related("groups")
     context_object_name = "users"
+
+    def get_queryset(self):
+        return User.objects.all().prefetch_related("groups")
