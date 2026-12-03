@@ -44,6 +44,7 @@ prefix = "um:"
 
 [tool.ruff]
 extend-exclude = ["**/migrations/*.py"]
+force-exclude = true
 
 [tool.ty.environment]
 python = ".venv"

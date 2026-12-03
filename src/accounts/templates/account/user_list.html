@@ -4,19 +4,19 @@
 {% endblock title %}
 
 {% block content %}
-    <div class="um:max-w-3xl um:mx-auto um:px-4 um:py-8 um:space-y-6">
+    <div class="um:mx-auto um:max-w-3xl um:space-y-6 um:px-4 um:py-8">
         <!-- GNOME Header & Search Bar -->
-        <div class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4">
+        <div class="um:flex um:flex-col um:justify-between um:gap-4 um:sm:flex-row um:sm:items-center">
             <div>
-                <h1 class="um:text-xl um:font-bold um:tracking-tight um:text-base-content">Users</h1>
-                <p class="um:text-sm um:text-base-content/60">
+                <h1 class="um:text-base-content um:text-xl um:font-bold um:tracking-tight">Users</h1>
+                <p class="um:text-base-content/60 um:text-sm">
                     View workspace members, activity status, and account details
                 </p>
             </div>
 
             <div class="um:flex um:items-center um:gap-2">
                 <label
-                    class="um:input um:input-sm um:bg-base-200 um:border-base-300 um:rounded-lg um:flex um:items-center um:gap-2 um:w-full um:sm:w-56"
+                    class="um:input um:input-sm um:bg-base-200 um:border-base-300 um:flex um:w-full um:items-center um:gap-2 um:rounded-lg um:sm:w-56"
                 >
                     <svg
                         xmlns="http://w3.org"
@@ -46,13 +46,13 @@
         </div>
 
         <!-- Libadwaita Boxed List Group -->
-        <div class="um:bg-base-100 um:border um:border-base-300 um:rounded-xl um:divide-y um:divide-base-300 um:shadow-xs">
+        <div class="um:bg-base-100 um:border-base-300 um:divide-base-300 um:divide-y um:rounded-xl um:border um:shadow-xs">
             {% for user in users %}
                 {% include "account/partials/user_partials.html#user_row" with user=user %}
             {% empty %}
-                <div class="um:py-14 um:text-center um:text-base-content/50">
+                <div class="um:text-base-content/50 um:py-14 um:text-center">
                     <p class="um:text-sm um:font-medium">No users found</p>
-                    <p class="um:text-xs um:mt-1">Try adjusting your search or status filter.</p>
+                    <p class="um:mt-1 um:text-xs">Try adjusting your search or status filter.</p>
                 </div>
             {% endfor %}
         </div>

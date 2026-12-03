@@ -2,6 +2,7 @@
 
 from django.db import migrations
 
+
 def create_default_groups(apps, schema_editor):
     Group = apps.get_model("auth", "Group")
     db_alias = schema_editor.connection.alias
@@ -11,13 +12,11 @@ def create_default_groups(apps, schema_editor):
         Group.objects.using(db_alias).get_or_create(name=role)
 
 
-
 class Migration(migrations.Migration):
+    dependencies = [("accounts", "0001_initial"), ("auth", "0001_initial")]
 
-    dependencies = [
-        ('accounts', '0001_initial'),
-        ('auth', '0001_initial')
-    ]
-
-    operations = [migrations.RunPython(code=create_default_groups, reverse_code=migrations.RunPython.noop),
+    operations = [
+        migrations.RunPython(
+            code=create_default_groups, reverse_code=migrations.RunPython.noop
+        ),
     ]

@@ -4,19 +4,19 @@
 {% endblock title %}
 
 {% block content %}
-    <div class="um:max-w-3xl um:mx-auto um:px-4 um:py-8 um:space-y-6">
+    <div class="um:mx-auto um:max-w-3xl um:space-y-6 um:px-4 um:py-8">
         <!-- GNOME Header & Search Bar -->
-        <div class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4">
+        <div class="um:flex um:flex-col um:justify-between um:gap-4 um:sm:flex-row um:sm:items-center">
             <div>
-                <h1 class="um:text-xl um:font-bold um:tracking-tight um:text-base-content">User Roles</h1>
-                <p class="um:text-sm um:text-base-content/60">
+                <h1 class="um:text-base-content um:text-xl um:font-bold um:tracking-tight">User Roles</h1>
+                <p class="um:text-base-content/60 um:text-sm">
                     Manage access levels for workspace members
                 </p>
             </div>
 
             <div class="um:flex um:items-center um:gap-2">
                 <label
-                    class="um:input um:input-sm um:bg-base-200 um:border-base-300 um:rounded-lg um:flex um:items-center um:gap-2 um:w-full um:sm:w-56"
+                    class="um:input um:input-sm um:bg-base-200 um:border-base-300 um:flex um:w-full um:items-center um:gap-2 um:rounded-lg um:sm:w-56"
                 >
                     <svg
                         xmlns="http://w3.org"
@@ -47,22 +47,22 @@
         </div>
 
         <!-- Libadwaita Boxed List Group -->
-        <div class="um:bg-base-100 um:border um:border-base-300 um:rounded-xl um:divide-y um:divide-base-300 um:overflow-hidden um:shadow-xs">
+        <div class="um:bg-base-100 um:border-base-300 um:divide-base-300 um:divide-y um:overflow-hidden um:rounded-xl um:border um:shadow-xs">
             {% for user in users %}
                 {% partialdef roles_row inline %}
                     <div
                         id="roles_row-{{ user.id }}"
-                        class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4 um:px-4 um:py-3.5 um:transition-colors um:hover:bg-base-200/40"
+                        class="um:hover:bg-base-200/40 um:flex um:flex-col um:justify-between um:gap-4 um:px-4 um:py-3.5 um:transition-colors um:sm:flex-row um:sm:items-center"
                     >
                         <!-- Left: Avatar + User Details + Current Roles -->
-                        <div class="um:flex um:items-start um:sm:items-center um:gap-3.5 um:min-w-0">
-                            <div class="um:w-9 um:h-9 um:rounded-full um:bg-base-200 um:border um:border-base-300 um:flex um:items-center um:justify-center um:text-xs um:font-semibold um:uppercase um:shrink-0 um:text-base-content/80">
+                        <div class="um:flex um:min-w-0 um:items-start um:gap-3.5 um:sm:items-center">
+                            <div class="um:bg-base-200 um:border-base-300 um:text-base-content/80 um:flex um:h-9 um:w-9 um:shrink-0 um:items-center um:justify-center um:rounded-full um:border um:text-xs um:font-semibold um:uppercase">
                                 {{ user.username|slice:":2" }}
                             </div>
 
                             <div class="um:min-w-0 um:space-y-1">
                                 <div class="um:flex um:items-center um:gap-1.5">
-                                    <span class="um:font-semibold um:text-sm um:truncate um:text-base-content">
+                                    <span class="um:text-base-content um:truncate um:text-sm um:font-semibold">
                                         {{ user.display_name|default:user.get_full_name|default:user.username }}
                                     </span>
 
@@ -70,7 +70,7 @@
                                         <span class="um:tooltip" data-tip="Verified">
                                             <svg
                                                 xmlns="http://w3.org"
-                                                class="um:h-3.5 um:w-3.5 um:text-info"
+                                                class="um:text-info um:h-3.5 um:w-3.5"
                                                 viewBox="0 0 20 20"
                                                 fill="currentColor"
                                             >
@@ -88,7 +88,7 @@
                                     {% endif %}
                                 </div>
 
-                                <div class="um:text-xs um:text-base-content/55 um:truncate">
+                                <div class="um:text-base-content/55 um:truncate um:text-xs">
                                     @{{ user.username }}{% if user.email %}
                                         &middot; {{ user.email }}{% endif %} &middot; Joined
                                     {{ user.date_joined|date:"M Y" }}
@@ -106,7 +106,7 @@
 
                                     {% for role in user.app_roles %}
                                         <span
-                                            class="um:badge um:badge-xs um:bg-base-200 um:border um:border-base-300 um:text-base-content/85 um:font-medium"
+                                            class="um:badge um:badge-xs um:bg-base-200 um:border-base-300 um:text-base-content/85 um:border um:font-medium"
                                         >
                                             {{ role }}
                                         </span>
@@ -116,11 +116,11 @@
                         </div>
 
                         <!-- Right: Change Role Control -->
-                        <div class="um:flex um:items-center um:justify-end um:gap-2 um:shrink-0">
+                        <div class="um:flex um:shrink-0 um:items-center um:justify-end um:gap-2">
                             <select
                                 name="role"
                                 aria-label="Change role for {{ user.username }}"
-                                class="um:select um:select-sm um:bg-base-200 um:border-base-300 um:rounded-lg um:min-w-36"
+                                class="um:select um:select-sm um:bg-base-200 um:border-base-300 um:min-w-36 um:rounded-lg"
                                 hx-post="{% url "user_role_update" user.id %}"
                                 hx-target="#roles_row-{{ user.id }}"
                                 hx-swap="outerHTML"
@@ -134,9 +134,9 @@
                     </div>
                 {% endpartialdef roles_row %}
             {% empty %}
-                <div class="um:py-14 um:text-center um:text-base-content/50">
+                <div class="um:text-base-content/50 um:py-14 um:text-center">
                     <p class="um:text-sm um:font-medium">No users found</p>
-                    <p class="um:text-xs um:mt-1">Try adjusting your search or role filter.</p>
+                    <p class="um:mt-1 um:text-xs">Try adjusting your search or role filter.</p>
                 </div>
             {% endfor %}
         </div>

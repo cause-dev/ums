@@ -1,34 +1,34 @@
 {% partialdef user_row %}
     <div
         id="user-row-{{ user.id }}"
-        class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-3 um:px-4 um:py-3.5 um:transition-colors um:hover:bg-base-200/40"
+        class="um:hover:bg-base-200/40 um:flex um:flex-col um:justify-between um:gap-3 um:px-4 um:py-3.5 um:transition-colors um:sm:flex-row um:sm:items-center"
     >
         <!-- Left: Avatar + Username, Email & Last Login -->
-        <div class="um:flex um:items-center um:gap-3.5 um:min-w-0">
-            <div class="um:w-9 um:h-9 um:rounded-full um:bg-base-200 um:border um:border-base-300 um:flex um:items-center um:justify-center um:text-xs um:font-semibold um:uppercase um:shrink-0 um:text-base-content/80">
+        <div class="um:flex um:min-w-0 um:items-center um:gap-3.5">
+            <div class="um:bg-base-200 um:border-base-300 um:text-base-content/80 um:flex um:h-9 um:w-9 um:shrink-0 um:items-center um:justify-center um:rounded-full um:border um:text-xs um:font-semibold um:uppercase">
                 {{ user.username|slice:":2" }}
             </div>
 
             <div class="um:min-w-0">
                 <div class="um:flex um:items-center um:gap-2">
-                    <span class="um:font-semibold um:text-sm um:truncate um:text-base-content">
+                    <span class="um:text-base-content um:truncate um:text-sm um:font-semibold">
                         {{ user.username }}
                     </span>
-                    <span class="um:font-mono um:text-xs um:text-base-content/40">
+                    <span class="um:text-base-content/40 um:font-mono um:text-xs">
                         #{{ user.id }}
                     </span>
                 </div>
 
-                <div class="um:text-xs um:text-base-content/55 um:truncate">
+                <div class="um:text-base-content/55 um:truncate um:text-xs">
                     {{ user.email|default:"No email" }} &middot; Last login: {{ user.last_login|default:"Never" }}
                 </div>
             </div>
         </div>
 
         <!-- Right: GNOME AdwSwitch (Active Toggle) + Actions -->
-        <div class="um:flex um:items-center um:justify-end um:gap-4 um:shrink-0">
-            <label class="um:flex um:items-center um:gap-2 um:cursor-pointer">
-                <span class="um:text-xs um:text-base-content/60">Active</span>
+        <div class="um:flex um:shrink-0 um:items-center um:justify-end um:gap-4">
+            <label class="um:flex um:cursor-pointer um:items-center um:gap-2">
+                <span class="um:text-base-content/60 um:text-xs">Active</span>
                 {% partialdef user_is_active inline %}
                     <input
                         hx-post="{% url "user_update_field" user.pk "is_active" %}"
