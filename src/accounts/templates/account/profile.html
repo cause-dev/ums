@@ -1,110 +1,156 @@
 {% extends "account/base.html" %}
+{% block title %}
+    {{ object.display_name|default:object.username }} - UMS
+{% endblock title %}
 
 {% block content %}
-    <div class="um:flex um:flex-col um:w-full um:justify-center um:items-center">
-        <div class="um:mb-4 um:size-20 um:border-2 um:border-accent um:rounded-full um:text-accent">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                <path d="M0 0h24v24H0z" fill="none" />
-                <path
-                    fill="currentColor"
-                    d="M12 6c-2.28 0-4 1.72-4 4s1.72 4 4 4s4-1.72 4-4s-1.72-4-4-4m0 6c-1.18 0-2-.82-2-2s.82-2 2-2s2 .82 2 2s-.82 2-2 2"
-                />
-                <path
-                    fill="currentColor"
-                    d="M12 2C6.49 2 2 6.49 2 12c0 3.26 1.58 6.16 4 7.98V20h.03c1.67 1.25 3.73 2 5.97 2s4.31-.75 5.97-2H18v-.02c2.42-1.83 4-4.72 4-7.98c0-5.51-4.49-10-10-10M8.18 19.02C8.59 17.85 9.69 17 11 17h2c1.31 0 2.42.85 2.82 2.02c-1.14.62-2.44.98-3.82.98s-2.69-.35-3.82-.98m9.3-1.21c-.81-1.66-2.51-2.82-4.48-2.82h-2c-1.97 0-3.66 1.16-4.48 2.82A7.96 7.96 0 0 1 4 11.99c0-4.41 3.59-8 8-8s8 3.59 8 8c0 2.29-.97 4.36-2.52 5.82"
-                />
-            </svg>
+    <div class="um:max-w-2xl um:mx-auto um:px-4 um:py-8 um:space-y-6">
+        <!-- GNOME Profile Header -->
+        <div class="um:flex um:flex-col um:items-center um:text-center um:space-y-2.5">
+            <div class="um:size-20 um:rounded-full um:bg-base-200 um:border-2 um:border-accent/60 um:text-accent um:flex um:items-center um:justify-center um:shadow-xs">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="um:size-11">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path
+                        fill="currentColor"
+                        d="M12 6c-2.28 0-4 1.72-4 4s1.72 4 4 4s4-1.72 4-4s-1.72-4-4-4m0 6c-1.18 0-2-.82-2-2s.82-2 2-2s2 .82 2 2s-.82 2-2 2"
+                    />
+                    <path
+                        fill="currentColor"
+                        d="M12 2C6.49 2 2 6.49 2 12c0 3.26 1.58 6.16 4 7.98V20h.03c1.67 1.25 3.73 2 5.97 2s4.31-.75 5.97-2H18v-.02c2.42-1.83 4-4.72 4-7.98c0-5.51-4.49-10-10-10M8.18 19.02C8.59 17.85 9.69 17 11 17h2c1.31 0 2.42.85 2.82 2.02c-1.14.62-2.44.98-3.82.98s-2.69-.35-3.82-.98m9.3-1.21c-.81-1.66-2.51-2.82-4.48-2.82h-2c-1.97 0-3.66 1.16-4.48 2.82A7.96 7.96 0 0 1 4 11.99c0-4.41 3.59-8 8-8s8 3.59 8 8c0 2.29-.97 4.36-2.52 5.82"
+                    />
+                </svg>
+            </div>
+
+            <div>
+                <h1 class="um:text-xl um:font-bold um:tracking-tight um:text-base-content">
+                    {{ object.display_name|default:object.username }}
+                </h1>
+                <p class="um:text-xs um:text-base-content/55">
+                    @{{ object.username }}
+                </p>
+            </div>
         </div>
 
-        {% with field_name="display_name" field_label="Name" field_value=object.display_name label="Display Name" %}
-            {% partial field-display %}
-        {% endwith %}
+        <!-- Libadwaita Boxed List Group -->
+        <div class="um:space-y-2">
+            <div class="um:px-1">
+                <h2 class="um:text-xs um:font-semibold um:uppercase um:tracking-wider um:text-base-content/50">
+                    Account Details
+                </h2>
+            </div>
 
-        {% with field_name="username" field_label="Username" field_value=object.username label="Username" %}
-            {% partial field-display %}
-        {% endwith %}
+            <div class="um:bg-base-100 um:border um:border-base-300 um:rounded-xl um:divide-y um:divide-base-300 um:overflow-hidden um:shadow-xs">
+                {% with field_name="display_name" field_label="Name" field_value=object.display_name label="Display Name" %}
+                    {% partial field-display %}
+                {% endwith %}
 
-        {% with field_name="email" field_label="Email" field_value=object.email label="Eamil" %}
-            {% partial field-display %}
-        {% endwith %}
+                {% with field_name="username" field_label="Username" field_value=object.username label="Username" %}
+                    {% partial field-display %}
+                {% endwith %}
+
+                {% with field_name="email" field_label="Email" field_value=object.email label="Email" %}
+                    {% partial field-display %}
+                {% endwith %}
+            </div>
+        </div>
     </div>
 
     {% partialdef field-display %}
-        <div hx-target="this" hx-swap="outerHTML" class="um:mb-2">
-            <div class="um:mb-2 um:text-lg">{{ label }}:</div>
-            <div class="um:w-96 um:rounded um:border um:bg-base um:p-1 um:shadow">
-                <div class="um:flex um:items-center um:justify-between">
-                    <div class="um:ml-2 um:text-base-content">{{ field_value }}</div>
-                    <button
-                        type="button"
-                        hx-get="{% url 'user_input_field' object.pk field_name %}"
-                        class="um:btn um:btn-accent um:rounded um:bg-gray-200 um:px-6 um:py-2 um:font-medium um:hover:bg-gray-300"
-                    >
-                        Edit
-                    </button>
+        <div
+            hx-target="this"
+            hx-swap="outerHTML"
+            class="um:flex um:items-center um:justify-between um:gap-4 um:px-4 um:py-3.5 um:transition-colors um:hover:bg-base-200/40"
+        >
+            <div class="um:min-w-0">
+                <div class="um:text-xs um:font-medium um:text-base-content/55">
+                    {{ label }}
                 </div>
-
-                <!-- container after clicked "EDIT" -->
-                <!--<div x-show="open" class="um:flex um:items-center um:justify-between">
-                    <input
-                        type="text"
-                        class="mr-4 w-full rounded border bg-gray-100 p-2 focus:border-blue-500 focus:outline-none"
-                        value="Hafiz Haziq"
-                    >
-
-                    <div class="flex items-center justify-center space-x-2">
-                        <button
-                            type="button"
-                            @click="open = false"
-                            class="btn rounded bg-gray-200 px-4 py-2 font-medium hover:bg-gray-300"
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            type="button"
-                            class="btn rounded bg-blue-500 px-4 py-2 font-medium text-white hover:bg-blue-600"
-                        >
-                            Save
-                        </button>
-                    </div>
-                </div>-->
+                <div class="um:text-sm um:font-semibold um:text-base-content um:truncate um:mt-0.5">
+                    {{ field_value|default:"Not set" }}
+                </div>
             </div>
+
+            <button
+                type="button"
+                hx-get="{% url 'user_input_field' object.pk field_name %}"
+                class="um:btn um:btn-ghost um:btn-sm um:rounded-lg um:text-base-content/75 um:hover:text-base-content um:shrink-0"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="um:size-3.5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                >
+                    <path d="M2.695 14.763l-1.262 3.154a.5.5 0 00.65.65l3.155-1.262a4 4 0 001.343-.885L17.5 5.5a2.121 2.121 0 00-3-3L3.58 13.42a4 4 0 00-.885 1.343z" />
+                </svg>
+                Edit
+            </button>
         </div>
     {% endpartialdef field-display %}
 
     {% partialdef field-form %}
-        <form hx-post="{% url 'user_update_field' object.pk field_name %}" hx-target="this" hx-swap="outerHTML">
+        <form
+            hx-post="{% url 'user_update_field' object.pk field_name %}"
+            hx-target="this"
+            hx-swap="outerHTML"
+            class="um:px-4 um:py-3.5 um:bg-base-200/50 um:space-y-2.5"
+        >
             {% csrf_token %}
-            <label class="um:input um:validator">
-                <svg class="um:h-[1em] um:opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <g
-                        stroke-linejoin="round"
-                        stroke-linecap="round"
-                        stroke-width="2.5"
-                        fill="none"
-                        stroke="currentColor"
+
+            <div class="um:text-xs um:font-medium um:text-base-content/70">
+                {{ label }}
+            </div>
+
+            <div class="um:flex um:flex-col um:sm:flex-row um:items-stretch um:sm:items-start um:gap-2">
+                <div class="um:grow">
+                    <label
+                        class="um:input um:input-sm um:validator um:bg-base-100 um:border-base-300 um:rounded-lg um:w-full"
                     >
-                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                        <circle cx="12" cy="7" r="4" />
-                    </g>
-                </svg>
-                <input
-                    type="text"
-                    name="value"
-                    required
-                    value="{{ field_value }}"
-                    pattern="[A-Za-z][A-Za-z0-9\-]*"
-                    minlength="3"
-                    maxlength="30"
-                    title="Only letters, numbers or dash"
-                >
-            </label>
-            <p class="validator-hint">
-                Must be 3 to 30 characters
-                <br>containing only letters, numbers or dash
-            </p>
-            <button type="submit">Save</button>
-            <button hx-get="{% url 'user_view_field' object.pk field_name %}">Cancel</button>
+                        <svg class="um:h-[1em] um:opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <g
+                                stroke-linejoin="round"
+                                stroke-linecap="round"
+                                stroke-width="2.5"
+                                fill="none"
+                                stroke="currentColor"
+                            >
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </g>
+                        </svg>
+                        <input
+                            type="text"
+                            name="value"
+                            required
+                            autofocus
+                            value="{{ field_value }}"
+                            pattern="[A-Za-z][A-Za-z0-9\-]*"
+                            minlength="3"
+                            maxlength="30"
+                            title="Only letters, numbers or dash"
+                        >
+                    </label>
+                    <p class="um:validator-hint um:text-xs um:mt-1">
+                        Must be 3 to 30 characters containing only letters, numbers or dash
+                    </p>
+                </div>
+
+                <div class="um:flex um:items-center um:justify-end um:gap-1.5 um:shrink-0">
+                    <button
+                        type="button"
+                        hx-get="{% url 'user_view_field' object.pk field_name %}"
+                        class="um:btn um:btn-ghost um:btn-sm um:rounded-lg"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="submit"
+                        class="um:btn um:btn-primary um:btn-sm um:rounded-lg"
+                    >
+                        Save
+                    </button>
+                </div>
+            </div>
         </form>
     {% endpartialdef field-form %}
 {% endblock content %}

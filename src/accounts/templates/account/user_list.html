@@ -1,28 +1,60 @@
 {% extends "account/base.html" %}
 {% block title %}
-    Users
+    Users - UMS
 {% endblock title %}
+
 {% block content %}
-    <h1>Users</h1>
-    <div class="um:rounded-box um:border-base-content/5 um:bg-base-100 um:overflow-x-auto um:border">
-        <table class="um:table">
-            <!-- head -->
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>Username</th>
-                    <th>Email</th>
-                    <th>Is Active</th>
-                    <th>Last Login</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- row 1 -->
-                {% for user in users %}
-                    {% include "account/partials/user_partials.html#user_row" with user=user %}
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="um:max-w-3xl um:mx-auto um:px-4 um:py-8 um:space-y-6">
+        <!-- GNOME Header & Search Bar -->
+        <div class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4">
+            <div>
+                <h1 class="um:text-xl um:font-bold um:tracking-tight um:text-base-content">Users</h1>
+                <p class="um:text-sm um:text-base-content/60">
+                    View workspace members, activity status, and account details
+                </p>
+            </div>
+
+            <div class="um:flex um:items-center um:gap-2">
+                <label
+                    class="um:input um:input-sm um:bg-base-200 um:border-base-300 um:rounded-lg um:flex um:items-center um:gap-2 um:w-full um:sm:w-56"
+                >
+                    <svg
+                        xmlns="http://w3.org"
+                        class="um:h-4 um:w-4 um:opacity-50"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                    >
+                        <path
+                            fill-rule="evenodd"
+                            d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <input type="search" name="q" placeholder="Search users…" class="um:grow">
+                </label>
+
+                <select
+                    name="status"
+                    aria-label="Filter by status"
+                    class="um:select um:select-sm um:bg-base-200 um:border-base-300 um:rounded-lg"
+                >
+                    <option value="">All Users</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Libadwaita Boxed List Group -->
+        <div class="um:bg-base-100 um:border um:border-base-300 um:rounded-xl um:divide-y um:divide-base-300 um:shadow-xs">
+            {% for user in users %}
+                {% include "account/partials/user_partials.html#user_row" with user=user %}
+            {% empty %}
+                <div class="um:py-14 um:text-center um:text-base-content/50">
+                    <p class="um:text-sm um:font-medium">No users found</p>
+                    <p class="um:text-xs um:mt-1">Try adjusting your search or status filter.</p>
+                </div>
+            {% endfor %}
+        </div>
     </div>
 {% endblock content %}
