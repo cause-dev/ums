@@ -197,7 +197,7 @@ class RolesView(LoginRequiredMixin, ListView):
         context = super().get_context_data(*args, **kwargs)
         context["roles"] = DEFAULT_ROLE_NAMES
         for user in context["users"]:
-            context["app_roles"] = [
+            user.app_roles = [
                 group.name
                 for group in user.groups.all()
                 if group.name in DEFAULT_ROLE_NAMES
@@ -215,7 +215,7 @@ class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
         context["roles"] = DEFAULT_ROLE_NAMES
-        context["app_roles"] = [
+        context["user"].app_roles = [
             group.name
             for group in self.object.groups.all()
             if group.name in DEFAULT_ROLE_NAMES
