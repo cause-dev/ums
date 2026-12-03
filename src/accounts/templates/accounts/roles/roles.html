@@ -50,7 +50,10 @@
         <div class="um:bg-base-100 um:border um:border-base-300 um:rounded-xl um:divide-y um:divide-base-300 um:overflow-hidden um:shadow-xs">
             {% for user in users %}
                 {% partialdef roles_row inline %}
-                    <div class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4 um:px-4 um:py-3.5 um:transition-colors um:hover:bg-base-200/40">
+                    <div
+                        id="roles_row-{{ user.id }}"
+                        class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4 um:px-4 um:py-3.5 um:transition-colors um:hover:bg-base-200/40"
+                    >
                         <!-- Left: Avatar + User Details + Current Roles -->
                         <div class="um:flex um:items-start um:sm:items-center um:gap-3.5 um:min-w-0">
                             <div class="um:w-9 um:h-9 um:rounded-full um:bg-base-200 um:border um:border-base-300 um:flex um:items-center um:justify-center um:text-xs um:font-semibold um:uppercase um:shrink-0 um:text-base-content/80">
@@ -103,7 +106,7 @@
 
                                     {% for role in app_roles %}
                                         <span
-                                            class="um:badge um:badge-soft um:badge-neutral um:badge-xs um:font-medium"
+                                            class="um:badge um:badge-xs um:bg-base-200 um:border um:border-base-300 um:text-base-content/85 um:font-medium"
                                         >
                                             {{ role }}
                                         </span>
@@ -119,6 +122,8 @@
                                 aria-label="Change role for {{ user.username }}"
                                 class="um:select um:select-sm um:bg-base-200 um:border-base-300 um:rounded-lg um:min-w-36"
                                 hx-post="{% url "user_role_update" user.id %}"
+                                hx-target="#roles_row-{{ user.id }}"
+                                hx-swap="outerHTML"
                             >
                                 <option value="" disabled selected>Change role…</option>
                                 {% for role in roles %}
