@@ -205,3 +205,27 @@ class RolesView(LoginRequiredMixin, ListView):
                 None,
             )
         return context
+
+
+@method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
+class UpdateRoleView(LoginRequiredMixin, DetailView):
+    model = User
+    template_name = "accounts/roles/roles.html"
+    context_object_name = "user"
+
+    def get_queryset(self):
+        return User.objects.filter(pk=self.kwargs.pk).prefetch_related("groups")
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        context["roles"] = DEFAULT_ROLE_NAMES
+        for user in context["users"]:
+            context["app_roles"] = next(
+                (
+                    group.name
+                    for group in user.groups.all()
+                    if group.name in DEFAULT_ROLE_NAMES
+                ),
+                None,
+            )
+        return context
