@@ -1,8 +1,8 @@
-<header class="um:bg-accent um:sticky um:top-0 um:z-40 um:col-span-3 um:row-1 um:border-b um:border-zinc-200 um:h-min">
-    <div class="um:ums-navbar um:bg-base-100 um:shadow-sm">
-        <div class="um:ums-navbar-start">
-            <div class="um:ums-dropdown">
-                <div tabindex="0" role="button" class="um:ums-btn um:ums-btn-ghost um:lg:hidden">
+<header class="um:bg-accent um:row-1 um:sticky um:top-0 um:z-40 um:col-span-3 um:h-min um:border-b um:border-zinc-200">
+    <div class="um:navbar um:bg-base-100 um:shadow-sm">
+        <div class="um:navbar-start">
+            <div class="um:dropdown">
+                <div tabindex="0" role="button" class="um:btn um:btn-ghost um:lg:hidden">
                     <svg
                         aria-label="Menu"
                         xmlns="http://www.w3.org/2000/svg"
@@ -21,20 +21,20 @@
                 </div>
                 <ul
                     tabindex="-1"
-                    class="um:ums-menu um:ums-menu-sm um:ums-dropdown-content um:bg-base-100 um:rounded-box um:ums-shadow um:z-1 um:mt-3 um:w-52 um:p-2"
+                    class="um:menu um:menu-sm um:dropdown-content um:bg-base-100 um:rounded-box um:z-1 um:mt-3 um:w-52 um:p-2 um:shadow"
                 >
                     {% include "components/nav-items.html" %}
                 </ul>
             </div>
-            <a class="um:ums-btn um:ums-btn-ghost um:text-xl">Django UMS</a>
+            <a class="um:btn um:btn-ghost um:text-xl">Django UMS</a>
         </div>
-        <div class="um:ums-navbar-center um:hidden um:lg:flex">
-            <ul class="um:ums-menu um:ums-menu-horizontal um-px-1">
+        <div class="um:navbar-center um:hidden um:lg:flex">
+            <ul class="um:menu um:menu-horizontal um-px-1">
                 {% include "components/nav-items.html" %}
             </ul>
         </div>
-        <div class="um:ums-navbar-end">
-            <a class="um:ums-btn">Button</a>
+        <div class="um:navbar-end">
+            <a class="um:btn">Button</a>
         </div>
     </div>
 </header>

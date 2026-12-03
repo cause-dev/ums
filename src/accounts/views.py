@@ -8,10 +8,12 @@ from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 from django.views.generic.detail import SingleObjectMixin
 
+from accounts.constants import DEFAULT_ROLE_NAMES
 from accounts.mixins import get_field_name
 from accounts.models import User
 from accounts.permissions import role_required
 from accounts.selectors import get_user_list
+from accounts.services.roles import assign_role
 
 
 class ProfileView(LoginRequiredMixin, DetailView):
@@ -186,5 +188,53 @@ class PermissionDeniedView(TemplateView):
 class RolesView(LoginRequiredMixin, ListView):
     model = User
     template_name = "accounts/roles/roles.html"
-    queryset = User.objects.all().prefetch_related("groups")
     context_object_name = "users"
+
+    def get_queryset(self):
+        return User.objects.all().prefetch_related("groups")
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        context["roles"] = DEFAULT_ROLE_NAMES
+        for user in context["users"]:
+            user.app_roles = [
+                group.name
+                for group in user.groups.all()
+                if group.name in DEFAULT_ROLE_NAMES
+            ]
+        return context
+
+
+@method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
+class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
+    model = User
+    template_name = "accounts/roles/roles.html"
+    context_object_name = "user"
+    object: User
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        context["roles"] = DEFAULT_ROLE_NAMES
+        context["user"].app_roles = [
+            group.name
+            for group in self.object.groups.all()
+            if group.name in DEFAULT_ROLE_NAMES
+        ]
+        return context
+
+    def post(self, request, *args, **kwargs):
+        role_name = request.POST.get("role")
+        user_obj = cast(User, self.get_object())
+        self.object = assign_role(request.user, role_name, user_obj)
+        print(
+            "POST role:",
+            role_name,
+            "DB groups:",
+            list(self.object.groups.values_list("name", flat=True)),
+            flush=True,
+        )
+        return render(
+            request,
+            f"{self.template_name}#roles_row",
+            self.get_context_data(*args, **kwargs),
+        )

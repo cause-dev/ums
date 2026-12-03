@@ -4,6 +4,7 @@ from .views import (
     PermissionDeniedView,
     ProfileView,
     RolesView,
+    UpdateRoleView,
     UserFieldInputView,
     UserFieldUpdateView,
     UserFieldView,
@@ -34,4 +35,5 @@ urlpatterns = [
         name="four_zero_three",
     ),
     path("roles/", RolesView.as_view(), name="user_roles"),
+    path("roles/<int:pk>/update/", UpdateRoleView.as_view(), name="user_role_update"),
 ]

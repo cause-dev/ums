@@ -17,9 +17,12 @@ description = "Install Python dependencies"
 run = "uv sync --locked --all-groups"
 
 [tasks.setup]
-description = "Install everything and run migrations"
-depends = ["deps:js", "deps:py"]   # run in parallel
-run = "uv run python {{vars.manage}} migrate"
+description = "Install everything, setup git hooks, and run migrations"
+depends = ["deps:js", "deps:py"]
+run = [
+  "pre-commit install",
+  "uv run python {{vars.manage}} migrate",
+]
 
 [tasks."dev:css"]
 description = "Run the CSS watcher"
@@ -86,6 +89,11 @@ description = "Run accounts tests"
 alias = "test"
 run = "uv run python {{vars.manage}} test accounts.tests"
 
+[tasks."quality:hooks"]
+description = "Run pre-commit hooks on all files"
+alias = "hooks"
+run = "pre-commit run --all-files"
+
 # ---------- shell / debug ----------
 
 [tasks.shell]
@@ -106,3 +114,6 @@ run = [
 description = "Run server under debugpy on port 5678"
 interactive = true
 run = "uv run python -m debugpy --listen 5678 --wait-for-client {{vars.manage}} runserver {{vars.host}}:{{vars.port}} --noreload"
+
+[tools]
+pre-commit = "latest"

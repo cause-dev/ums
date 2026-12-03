@@ -3,15 +3,13 @@
 @import "tailwindcss/theme.css" layer(theme) prefix(um);
 @import "tailwindcss/utilities.css" layer(utilities) prefix(um) source(none);
 
-/* daisyUI */
+/* daisyUI — inherits Tailwind's `um:` prefix automatically */
 @plugin "daisyui" {
     themes:
         light --default,
         dark --prefersdark;
 
     root: ".um-theme";
-
-    prefix: "ums-";
 
     exclude: rootcolor, scrollbar, rootscrolllock, rootscrollgutter;
 
@@ -46,8 +44,6 @@
     .um-theme *::before,
     .um-theme *::after {
         box-sizing: border-box;
-        margin: 0;
-        padding: 0;
     }
 
     .um-theme {
