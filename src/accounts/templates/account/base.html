@@ -10,7 +10,10 @@
         {% htmx_script %}
         <title>{% block title %} {{ section.title }} {% endblock %}</title>
     </head>
-    <body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' class="um:bg-base-200 um:flex um:flex-col um:min-h-dvh">
+    <body
+        hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
+        class="um:bg-base-200 um:min-h-dvh um:grid um:grid-cols-[1fr_minmax(0,1000px)_1fr] um:gap-2"
+    >
         {% include "components/header.html" %}
 
         {% block message %}
@@ -34,8 +37,8 @@
                 </button>
             </div>
         {% endblock message %}
-
-        {% block content %}
-        {% endblock content %}
+        <div class="um:col-start-2 um:row-2">
+            {% block content %} {% endblock content %}
+        </div>
     </body>
 </html>

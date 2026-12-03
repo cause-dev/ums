@@ -1,23 +1,74 @@
 {% extends "account/base.html" %}
 
 {% block content %}
-    {% with field_name="display_name" field_label="Name" field_value=object.display_name %}
-        {% partial field-display %}
-    {% endwith %}
+    <div class="um:flex um:flex-col um:w-full um:justify-center um:items-center">
+        <div class="um:mb-4 um:size-20 um:border-2 um:border-accent um:rounded-full um:text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path
+                    fill="currentColor"
+                    d="M12 6c-2.28 0-4 1.72-4 4s1.72 4 4 4s4-1.72 4-4s-1.72-4-4-4m0 6c-1.18 0-2-.82-2-2s.82-2 2-2s2 .82 2 2s-.82 2-2 2"
+                />
+                <path
+                    fill="currentColor"
+                    d="M12 2C6.49 2 2 6.49 2 12c0 3.26 1.58 6.16 4 7.98V20h.03c1.67 1.25 3.73 2 5.97 2s4.31-.75 5.97-2H18v-.02c2.42-1.83 4-4.72 4-7.98c0-5.51-4.49-10-10-10M8.18 19.02C8.59 17.85 9.69 17 11 17h2c1.31 0 2.42.85 2.82 2.02c-1.14.62-2.44.98-3.82.98s-2.69-.35-3.82-.98m9.3-1.21c-.81-1.66-2.51-2.82-4.48-2.82h-2c-1.97 0-3.66 1.16-4.48 2.82A7.96 7.96 0 0 1 4 11.99c0-4.41 3.59-8 8-8s8 3.59 8 8c0 2.29-.97 4.36-2.52 5.82"
+                />
+            </svg>
+        </div>
 
-    {% with field_name="username" field_label="Username" field_value=object.username %}
-        {% partial field-display %}
-    {% endwith %}
+        {% with field_name="display_name" field_label="Name" field_value=object.display_name label="Display Name" %}
+            {% partial field-display %}
+        {% endwith %}
 
-    {% with field_name="email" field_label="Email" field_value=object.email %}
-        {% partial field-display %}
-    {% endwith %}
+        {% with field_name="username" field_label="Username" field_value=object.username label="Username" %}
+            {% partial field-display %}
+        {% endwith %}
+
+        {% with field_name="email" field_label="Email" field_value=object.email label="Eamil" %}
+            {% partial field-display %}
+        {% endwith %}
+    </div>
 
     {% partialdef field-display %}
-        <div hx-target="this" hx-swap="outerHTML">
-            <strong>{{ field_name }}:</strong>
-            <span>{{ field_value }}</span>
-            <button hx-get="{% url 'user_input_field' object.pk field_name %}">Edit</button>
+        <div hx-target="this" hx-swap="outerHTML" class="um:mb-2">
+            <div class="um:mb-2 um:text-lg">{{ label }}:</div>
+            <div class="um:w-96 um:rounded um:border um:bg-base um:p-1 um:shadow">
+                <div class="um:flex um:items-center um:justify-between">
+                    <div class="um:ml-2 um:text-base-content">{{ field_value }}</div>
+                    <button
+                        type="button"
+                        hx-get="{% url 'user_input_field' object.pk field_name %}"
+                        class="um:ums-btn um:ums-btn-accent um:rounded um:bg-gray-200 um:px-6 um:py-2 um:font-medium um:hover:bg-gray-300"
+                    >
+                        Edit
+                    </button>
+                </div>
+
+                <!-- container after clicked "EDIT" -->
+                <!--<div x-show="open" class="um:flex um:items-center um:justify-between">
+                    <input
+                        type="text"
+                        class="mr-4 w-full rounded border bg-gray-100 p-2 focus:border-blue-500 focus:outline-none"
+                        value="Hafiz Haziq"
+                    >
+
+                    <div class="flex items-center justify-center space-x-2">
+                        <button
+                            type="button"
+                            @click="open = false"
+                            class="btn rounded bg-gray-200 px-4 py-2 font-medium hover:bg-gray-300"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="button"
+                            class="btn rounded bg-blue-500 px-4 py-2 font-medium text-white hover:bg-blue-600"
+                        >
+                            Save
+                        </button>
+                    </div>
+                </div>-->
+            </div>
         </div>
     {% endpartialdef field-display %}
 
