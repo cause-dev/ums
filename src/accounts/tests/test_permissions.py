@@ -75,10 +75,6 @@ class HasRoleTests(TestCase):
     def test_custom_group_is_not_a_default_role(self):
         self.assertFalse(has_role(self.custom_group_user, "Marketing"))
 
-    def test_superuser_without_admin_group_is_not_application_admin(self):
-        self.assertTrue(self.superuser.is_superuser)
-        self.assertFalse(has_role(self.superuser, "Admin"))
-
 
 @role_required("Admin")
 def admin_only_view(request):

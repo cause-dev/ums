@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.test import TestCase
 from django.urls import reverse
 
@@ -383,3 +384,275 @@ class UserViewsTests(TestCase):
         self.user.refresh_from_db()
 
         self.assertEqual(self.user.email, original_email)
+
+
+# --------------------------------------------------
+# RolesView and UpdateRoleView
+# --------------------------------------------------
+
+
+class RolesViewTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin_role, _ = Group.objects.get_or_create(name="Admin")
+        cls.manager_role, _ = Group.objects.get_or_create(name="Manager")
+        cls.editor_role, _ = Group.objects.get_or_create(name="Editor")
+        cls.viewer_role, _ = Group.objects.get_or_create(name="Viewer")
+
+        cls.admin = User.objects.create_user(
+            username="roles_admin",
+            email="roles_admin@example.com",
+            password="test-password",
+        )
+        cls.admin.groups.add(cls.admin_role)
+
+        cls.manager = User.objects.create_user(
+            username="roles_manager",
+            email="roles_manager@example.com",
+            password="test-password",
+        )
+        cls.manager.groups.add(cls.manager_role)
+
+        cls.editor = User.objects.create_user(
+            username="roles_editor",
+            email="roles_editor@example.com",
+            password="test-password",
+        )
+        cls.editor.groups.add(cls.editor_role)
+
+        cls.viewer = User.objects.create_user(
+            username="roles_viewer",
+            email="roles_viewer@example.com",
+            password="test-password",
+        )
+        cls.viewer.groups.add(cls.viewer_role)
+
+        cls.unassigned_user = User.objects.create_user(
+            username="roles_unassigned",
+            email="roles_unassigned@example.com",
+            password="test-password",
+        )
+
+        cls.superuser = User.objects.create_superuser(
+            username="roles_superuser",
+            email="roles_superuser@example.com",
+            password="test-password",
+        )
+
+    def role_update_url(self, target):
+        return reverse("user_role_update", args=[target.pk])
+
+    # RolesView access
+
+    def test_admin_can_access_roles_page(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.get(reverse("user_roles"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(self.admin, response.context["users"])
+
+    def test_manager_can_access_roles_page(self):
+        self.client.force_login(self.manager)
+
+        response = self.client.get(reverse("user_roles"))
+
+        self.assertEqual(response.status_code, 200)
+
+    def test_editor_cannot_access_roles_page(self):
+        self.client.force_login(self.editor)
+
+        response = self.client.get(reverse("user_roles"))
+
+        self.assertEqual(response.status_code, 403)
+
+    def test_viewer_cannot_access_roles_page(self):
+        self.client.force_login(self.viewer)
+
+        response = self.client.get(reverse("user_roles"))
+
+        self.assertEqual(response.status_code, 403)
+
+    def test_anonymous_user_is_redirected_from_roles_page(self):
+        response = self.client.get(reverse("user_roles"))
+
+        self.assertEqual(response.status_code, 302)
+
+    def test_superuser_can_access_roles_page(self):
+        self.client.force_login(self.superuser)
+
+        response = self.client.get(reverse("user_roles"))
+
+        self.assertEqual(response.status_code, 200)
+
+    # UpdateRoleView POST
+
+    def test_admin_can_assign_manager_role(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Manager"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.unassigned_user.refresh_from_db()
+        self.assertTrue(self.unassigned_user.groups.filter(name="Manager").exists())
+
+    def test_admin_can_assign_editor_role(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Editor"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.unassigned_user.refresh_from_db()
+        self.assertTrue(self.unassigned_user.groups.filter(name="Editor").exists())
+
+    def test_manager_can_assign_editor_role(self):
+        self.client.force_login(self.manager)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Editor"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.unassigned_user.refresh_from_db()
+        self.assertTrue(self.unassigned_user.groups.filter(name="Editor").exists())
+
+    def test_manager_can_assign_viewer_role(self):
+        self.client.force_login(self.manager)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Viewer"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.unassigned_user.refresh_from_db()
+        self.assertTrue(self.unassigned_user.groups.filter(name="Viewer").exists())
+
+    def test_assignment_replaces_existing_application_role(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            self.role_update_url(self.viewer),
+            {"role": "Editor"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.viewer.refresh_from_db()
+        self.assertTrue(self.viewer.groups.filter(name="Editor").exists())
+        self.assertFalse(self.viewer.groups.filter(name="Viewer").exists())
+
+    def test_manager_cannot_assign_manager_role(self):
+        self.client.force_login(self.manager)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Manager"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(self.unassigned_user.groups.filter(name="Manager").exists())
+
+    def test_manager_cannot_assign_admin_role(self):
+        self.client.force_login(self.manager)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Admin"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(self.unassigned_user.groups.filter(name="Admin").exists())
+
+    def test_editor_cannot_assign_a_role(self):
+        self.client.force_login(self.editor)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Viewer"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.headers["HX-Redirect"],
+            reverse("four_zero_three"),
+        )
+        self.assertFalse(self.unassigned_user.groups.filter(name="Viewer").exists())
+
+    def test_anonymous_user_cannot_assign_a_role(self):
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Viewer"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("HX-Redirect", response.headers)
+        self.assertFalse(self.unassigned_user.groups.filter(name="Viewer").exists())
+
+    def test_user_cannot_change_another_superusers_role(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            self.role_update_url(self.superuser),
+            {"role": "Viewer"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(self.superuser.groups.filter(name="Viewer").exists())
+
+    def test_superuser_can_assign_role_to_regular_user(self):
+        self.client.force_login(self.superuser)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Admin"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(self.unassigned_user.groups.filter(name="Admin").exists())
+
+    def test_superuser_cannot_change_another_superusers_role(self):
+        another_superuser = User.objects.create_superuser(
+            username="another_roles_superuser",
+            email="another_roles_superuser@example.com",
+            password="test-password",
+        )
+        self.client.force_login(self.superuser)
+
+        response = self.client.post(
+            self.role_update_url(another_superuser),
+            {"role": "Viewer"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(another_superuser.groups.filter(name="Viewer").exists())
+
+    def test_post_response_contains_updated_role(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            self.role_update_url(self.unassigned_user),
+            {"role": "Editor"},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Editor")
