@@ -45,6 +45,10 @@ prefix = "um:"
 [tool.ruff]
 extend-exclude = ["**/migrations/*.py"]
 
+[tool.ty.environment]
+python = ".venv"
+root = ["src", "."]
+
 [tool.djls]
 django_settings_module = "temp_dj_project.config.settings"
 venv_path = ".venv"
