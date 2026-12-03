@@ -8,6 +8,7 @@ from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 from django.views.generic.detail import SingleObjectMixin
 
+from accounts.constants import DEFAULT_ROLE_NAMES
 from accounts.mixins import get_field_name
 from accounts.models import User
 from accounts.permissions import role_required
@@ -190,3 +191,16 @@ class RolesView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         return User.objects.all().prefetch_related("groups")
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        for user in context["users"]:
+            context["app_roles"] = next(
+                (
+                    group.name
+                    for group in user.groups.all()
+                    if group.name in DEFAULT_ROLE_NAMES
+                ),
+                None,
+            )
+        return context
