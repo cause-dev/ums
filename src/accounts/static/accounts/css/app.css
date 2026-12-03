@@ -1113,6 +1113,9 @@
   .um\:justify-center {
     justify-content: center;
   }
+  .um\:justify-start {
+    justify-content: flex-start;
+  }
   .um\:gap-1\.5 {
     gap: calc(var(--um-spacing) * 1.5);
   }

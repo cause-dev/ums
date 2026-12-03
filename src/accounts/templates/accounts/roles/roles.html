@@ -11,7 +11,7 @@
                     <tr>
                         <th>
                             <label>
-                                <input type="checkbox" class="ums-checkbox ums-checkbox-sm">
+                                ID
                             </label>
                         </th>
                         <th>User</th>
@@ -26,20 +26,13 @@
                         <tr class="ums-hover">
                             <th>
                                 <label>
-                                    <input type="checkbox" class="ums-checkbox ums-checkbox-sm" value="{{ user.id }}">
+                                    {{ user.id }}
                                 </label>
                             </th>
                             <td>
-                                <div class="um:flex um:items-center um:gap-3">
-                                    <div class="ums-avatar ums-placeholder">
-                                        <div class="um:w-10 um:h-10 um:rounded-full ums-bg-neutral ums-text-neutral-content">
-                                            <span class="um:text-sm um:font-medium">
-                                                {{ user.display_name|default:user.username|slice:":2"|upper }}
-                                            </span>
-                                        </div>
-                                    </div>
+                                <div class="um:flex um:justify-start um:items-center um:gap-3">
                                     <div>
-                                        <div class="um:font-bold um:flex um:items-center um:gap-1.5">
+                                        <div class="um:font-bold um:flex um:items-center um:gap-1.5 um:text-center">
                                             <span
                                             >{{ user.display_name|default:user.get_full_name|default:user.username }}</span>
                                             {% if user.is_verified %}
@@ -66,12 +59,11 @@
                                 </div>
                             </td>
                             <td>
+                                {% for role in app_roles %}
+                                    {{ role }}
+                                {% endfor %}
                                 {% if user.is_superuser %}
-                                    <span class="ums-badge ums-badge-primary ums-badge-sm">Super Admin</span>
-                                {% elif user.is_staff %}
-                                    <span class="ums-badge ums-badge-secondary ums-badge-sm">Staff</span>
-                                {% else %}
-                                    <span class="ums-badge ums-badge-ghost ums-badge-sm">Member</span>
+                                    Super user
                                 {% endif %}
                             </td>
                             <td>
