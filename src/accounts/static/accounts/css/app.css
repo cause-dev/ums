@@ -943,9 +943,6 @@
   .um\:z-1 {
     z-index: 1;
   }
-  .um\:z-10 {
-    z-index: 10;
-  }
   .um\:z-40 {
     z-index: 40;
   }
@@ -1053,9 +1050,6 @@
   }
   .um\:w-10 {
     width: calc(var(--um-spacing) * 10);
-  }
-  .um\:w-40 {
-    width: calc(var(--um-spacing) * 40);
   }
   .um\:w-52 {
     width: calc(var(--um-spacing) * 52);
@@ -1198,9 +1192,6 @@
   .um\:text-base-content {
     color: var(--color-base-content);
   }
-  .um\:text-error {
-    color: var(--color-error);
-  }
   .um\:text-info {
     color: var(--color-info);
   }
@@ -1218,10 +1209,6 @@
   }
   .um\:opacity-75 {
     opacity: 75%;
-  }
-  .um\:shadow {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .um\:shadow-sm {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
