@@ -194,6 +194,7 @@ class RolesView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
+        context["roles"] = DEFAULT_ROLE_NAMES
         for user in context["users"]:
             context["app_roles"] = next(
                 (
