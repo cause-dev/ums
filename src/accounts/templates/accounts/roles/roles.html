@@ -4,116 +4,129 @@
 {% endblock title %}
 
 {% block content %}
-    <div class="ums-card ums-bg-base-100 um:shadow-xl um:border um:border-base-200">
-        <div class="um:overflow-x-auto">
-            <table class="ums-table ums-table-zebra um:w-full">
-                <thead class="ums-bg-base-200/50">
-                    <tr>
-                        <th>
-                            <label>
-                                ID
-                            </label>
-                        </th>
-                        <th>User</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                        <th>Joined</th>
-                        <th class="um:text-right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for user in users %}
-                        <tr class="ums-hover">
-                            <th>
-                                <label>
-                                    {{ user.id }}
-                                </label>
-                            </th>
-                            <td>
-                                <div class="um:flex um:justify-start um:items-center um:gap-3">
-                                    <div>
-                                        <div class="um:font-bold um:flex um:items-center um:gap-1.5 um:text-center">
-                                            <span
-                                            >{{ user.display_name|default:user.get_full_name|default:user.username }}</span>
-                                            {% if user.is_verified %}
-                                                <span class="ums-tooltip" data-tip="Verified">
-                                                    <svg
-                                                        xmlns="http://w3.org"
-                                                        class="um:h-4 um:w-4 um:text-info"
-                                                        viewBox="0 0 20 20"
-                                                        fill="currentColor"
-                                                    >
-                                                        <path
-                                                            fill-rule="evenodd"
-                                                            d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                                            clip-rule="evenodd"
-                                                        />
-                                                    </svg>
-                                                </span>
-                                            {% endif %}
-                                        </div>
-                                        <div class="um:text-sm um:opacity-60">
-                                            @{{ user.username }}{% if user.email %} &middot; {{ user.email }}{% endif %}
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                {% for role in app_roles %}
-                                    {{ role }}
-                                {% endfor %}
-                                {% if user.is_superuser %}
-                                    Super user
-                                {% endif %}
-                            </td>
-                            <td>
-                                {% if user.is_active %}
-                                    <div class="um:flex um:items-center um:gap-2">
-                                        <span class="um:w-2 um:h-2 um:rounded-full ums-bg-success"></span>
-                                        <span class="um:text-sm">Active</span>
-                                    </div>
-                                {% else %}
-                                    <div class="um:flex um:items-center um:gap-2">
-                                        <span class="um:w-2 um:h-2 um:rounded-full ums-bg-error"></span>
-                                        <span class="um:text-sm um:opacity-60">Inactive</span>
-                                    </div>
-                                {% endif %}
-                            </td>
-                            <td class="um:text-sm um:opacity-75">
-                                {{ user.date_joined|date:"M d, Y" }}
-                            </td>
-                            <td class="um:text-right">
-                                <div class="ums-dropdown ums-dropdown-end">
-                                    <div tabindex="0" role="button" class="ums-btn ums-btn-ghost ums-btn-xs">
+    <div class="um:max-w-3xl um:mx-auto um:px-4 um:py-8 um:space-y-6">
+        <!-- GNOME Header & Search Bar -->
+        <div class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4">
+            <div>
+                <h1 class="um:text-xl um:font-bold um:tracking-tight um:text-base-content">User Roles</h1>
+                <p class="um:text-sm um:text-base-content/60">
+                    Manage access levels for workspace members
+                </p>
+            </div>
+
+            <div class="um:flex um:items-center um:gap-2">
+                <label
+                    class="um:input um:input-sm um:bg-base-200 um:border-base-300 um:rounded-lg um:flex um:items-center um:gap-2 um:w-full um:sm:w-56"
+                >
+                    <svg
+                        xmlns="http://w3.org"
+                        class="um:h-4 um:w-4 um:opacity-50"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                    >
+                        <path
+                            fill-rule="evenodd"
+                            d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+                            clip-rule="evenodd"
+                        />
+                    </svg>
+                    <input type="search" name="q" placeholder="Search users…" class="um:grow">
+                </label>
+
+                <select
+                    name="role_filter"
+                    aria-label="Filter by role"
+                    class="um:select um:select-sm um:bg-base-200 um:border-base-300 um:rounded-lg"
+                >
+                    <option value="">All Roles</option>
+                    {% for role in app_roles %}
+                        <option value="{{ role }}">{{ role }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <!-- Libadwaita Boxed List Group -->
+        <div class="um:bg-base-100 um:border um:border-base-300 um:rounded-xl um:divide-y um:divide-base-300 um:overflow-hidden um:shadow-xs">
+            {% for user in users %}
+                <div class="um:flex um:flex-col um:sm:flex-row um:sm:items-center um:justify-between um:gap-4 um:px-4 um:py-3.5 um:transition-colors um:hover:bg-base-200/40">
+                    <!-- Left: Avatar + User Details + Current Roles -->
+                    <div class="um:flex um:items-start um:sm:items-center um:gap-3.5 um:min-w-0">
+                        <div class="um:w-9 um:h-9 um:rounded-full um:bg-base-200 um:border um:border-base-300 um:flex um:items-center um:justify-center um:text-xs um:font-semibold um:uppercase um:shrink-0 um:text-base-content/80">
+                            {{ user.username|slice:":2" }}
+                        </div>
+
+                        <div class="um:min-w-0 um:space-y-1">
+                            <div class="um:flex um:items-center um:gap-1.5">
+                                <span class="um:font-semibold um:text-sm um:truncate um:text-base-content">
+                                    {{ user.display_name|default:user.get_full_name|default:user.username }}
+                                </span>
+
+                                {% if user.is_verified %}
+                                    <span class="um:tooltip" data-tip="Verified">
                                         <svg
                                             xmlns="http://w3.org"
-                                            class="um:h-5 um:w-5"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
+                                            class="um:h-3.5 um:w-3.5 um:text-info"
+                                            viewBox="0 0 20 20"
+                                            fill="currentColor"
                                         >
                                             <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                                                fill-rule="evenodd"
+                                                d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                                clip-rule="evenodd"
                                             />
                                         </svg>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="6" class="um:text-center um:py-12">
-                                <div class="um:flex um:flex-col um:items-center um:justify-center um:opacity-60">
-                                    <p class="um:font-semibold">No users found</p>
-                                </div>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                                    </span>
+                                {% endif %}
+
+                                {% if not user.is_active %}
+                                    <span class="um:badge um:badge-xs um:badge-ghost um:text-error">Inactive</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="um:text-xs um:text-base-content/55 um:truncate">
+                                @{{ user.username }}{% if user.email %}
+                                    &middot; {{ user.email }}{% endif %} &middot; Joined
+                                {{ user.date_joined|date:"M Y" }}
+                            </div>
+
+                            <!-- Existing Roles Display -->
+                            <div class="um:flex um:flex-wrap um:items-center um:gap-1.5 um:pt-0.5">
+                                {% if user.is_superuser %}
+                                    <span class="um:badge um:badge-soft um:badge-primary um:badge-xs um:font-medium">
+                                        Superuser
+                                    </span>
+                                {% endif %}
+
+                                {% for role in app_roles %}
+                                    <span class="um:badge um:badge-soft um:badge-neutral um:badge-xs um:font-medium">
+                                        {{ role }}
+                                    </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Change Role Control -->
+                    <div class="um:flex um:items-center um:justify-end um:gap-2 um:shrink-0">
+                        <select
+                            name="role"
+                            aria-label="Change role for {{ user.username }}"
+                            class="um:select um:select-sm um:bg-base-200 um:border-base-300 um:rounded-lg um:min-w-36"
+                        >
+                            <option value="" disabled selected>Change role…</option>
+                            {% for role in app_roles %}
+                                <option value="{{ role }}">{{ role }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="um:py-14 um:text-center um:text-base-content/50">
+                    <p class="um:text-sm um:font-medium">No users found</p>
+                    <p class="um:text-xs um:mt-1">Try adjusting your search or role filter.</p>
+                </div>
+            {% endfor %}
         </div>
     </div>
 {% endblock content %}

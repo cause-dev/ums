@@ -38,7 +38,7 @@
                     <button
                         type="button"
                         hx-get="{% url 'user_input_field' object.pk field_name %}"
-                        class="um:ums-btn um:ums-btn-accent um:rounded um:bg-gray-200 um:px-6 um:py-2 um:font-medium um:hover:bg-gray-300"
+                        class="um:btn um:btn-accent um:rounded um:bg-gray-200 um:px-6 um:py-2 um:font-medium um:hover:bg-gray-300"
                     >
                         Edit
                     </button>
@@ -75,7 +75,7 @@
     {% partialdef field-form %}
         <form hx-post="{% url 'user_update_field' object.pk field_name %}" hx-target="this" hx-swap="outerHTML">
             {% csrf_token %}
-            <label class="um:ums-input um:ums-validator">
+            <label class="um:input um:validator">
                 <svg class="um:h-[1em] um:opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <g
                         stroke-linejoin="round"
