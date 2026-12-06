@@ -15,6 +15,7 @@ class AssignRoleTests(TestCase):
     def create_user(self, identifier, role=None, is_superuser=False):
         user = User.objects.create_user(
             **{User.USERNAME_FIELD: identifier},
+            email=f"{identifier}@example.com",
             password="test-password",
         )
 
