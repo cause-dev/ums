@@ -177,7 +177,7 @@ class UserListView(LoginRequiredMixin, ListView):
 class PermissionDeniedView(TemplateView):
     """Default 403 permission denied page."""
 
-    template_name = "account/403.html"
+    template_name = "django_ums/403.html"
 
     def render_to_response(self, context, **response_kwargs):
         response_kwargs["status"] = 403
