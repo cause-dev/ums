@@ -2,8 +2,8 @@ from django.contrib.auth.models import AnonymousUser, Group
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 
-from accounts.constants import DEFAULT_ROLE_NAMES, ROLE_ASSIGNMENT_RULES
-from accounts.models import User
+from django_ums.constants import DEFAULT_ROLE_NAMES, ROLE_ASSIGNMENT_RULES
+from django_ums.models import User
 
 
 def assign_role(actor: User | AnonymousUser, role: str, target: User):

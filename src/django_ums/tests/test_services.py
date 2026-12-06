@@ -2,9 +2,9 @@ from django.contrib.auth.models import AnonymousUser, Group
 from django.core.exceptions import PermissionDenied
 from django.test import TestCase
 
-from accounts.constants import DEFAULT_ROLE_NAMES
-from accounts.models import User
-from accounts.services.roles import assign_role
+from django_ums.constants import DEFAULT_ROLE_NAMES
+from django_ums.models import User
+from django_ums.services.roles import assign_role
 
 
 class AssignRoleTests(TestCase):

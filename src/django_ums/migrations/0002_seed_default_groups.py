@@ -13,7 +13,7 @@ def create_default_groups(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [("accounts", "0001_initial"), ("auth", "0001_initial")]
+    dependencies = [("django_ums", "0001_initial"), ("auth", "0001_initial")]
 
     operations = [
         migrations.RunPython(

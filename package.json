@@ -1,7 +1,7 @@
 {
 	"scripts": {
-		"css:dev": "bunx --bun @tailwindcss/cli -i ./assets/input.css -o ./src/accounts/static/accounts/css/app.css --watch=always",
-		"css:build": "bunx --bun @tailwindcss/cli -i ./assets/input.css -o ./src/accounts/static/accounts/css/app.css --minify"
+		"css:dev": "bunx --bun @tailwindcss/cli -i ./assets/input.css -o ./src/django_ums/static/django_ums/css/app.css --watch=always",
+		"css:build": "bunx --bun @tailwindcss/cli -i ./assets/input.css -o ./src/django_ums/static/django_ums/css/app.css --minify"
 	},
 	"dependencies": {},
 	"devDependencies": {

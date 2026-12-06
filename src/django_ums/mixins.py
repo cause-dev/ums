@@ -1,6 +1,6 @@
 from django.http import Http404
 
-from accounts.models import User
+from django_ums.models import User
 
 ALLOWED_FIELDS: set[str] = {
     "first_name",

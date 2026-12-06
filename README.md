@@ -33,7 +33,7 @@ Add UMS and its required applications to INSTALLED_APPS:
 
 ```python
 INSTALLED_APPS = [
-    "accounts",
+    "django_ums",
 
     # Django applications
     "django.contrib.admin",
@@ -77,7 +77,7 @@ MIDDLEWARE = [
 UMS provides a custom user model. Configure Django to use it:
 
 ```python
-AUTH_USER_MODEL = "accounts.User"
+AUTH_USER_MODEL = "django_ums.User"
 ```
 **Important**: This setting must be configured before creating and applying the initial database migrations.
 
@@ -142,7 +142,7 @@ UMS requires a few Django settings to be configured before it can be used.
 UMS provides a custom user model that extends Django's `AbstractUser`. Configure Django to use this model:
 
 ```python
-AUTH_USER_MODEL = "accounts.User"
+AUTH_USER_MODEL = "django_ums.User"
 ```
 
 This setting must be configured before the initial database migrations are applied.
@@ -153,7 +153,7 @@ Add the UMS application to `INSTALLED_APPS`:
 
 ```python
 INSTALLED_APPS = [
-    "accounts",
+    "django_ums",
     # Other Django and third-party applications
 ]
 ```
@@ -192,7 +192,7 @@ In your project's `config/urls.py`:
 from django.urls import include, path
 
 urlpatterns = [
-    path("accounts/", include("accounts.urls")),
+    path("accounts/", include("django_ums.urls")),
 ]
 ```
 
@@ -203,7 +203,6 @@ For example, if UMS defines a login route at `login/`, it will be accessible at:
 ```text
 /accounts/login/
 ```
-
 
 ## Development
 
@@ -222,7 +221,6 @@ Make sure the following tools are installed:
 - [Bun](https://bun.sh/)
 
 - Git
-
 
 ### 1. Clone the repository
 
@@ -248,7 +246,6 @@ This task:
 - Installs Git pre-commit hooks.
 
 - Applies database migrations.
-
 
 ### 3. Start the development environment
 
@@ -288,7 +285,7 @@ mise run db:show
 
 ### 5. Run tests
 
-Run the accounts application test suite:
+Run the django_ums application test suite:
 
 ```
 mise run quality:test
@@ -340,22 +337,22 @@ The debugger listens on port `5678` and waits for a debugger client to attach.
 
 ### Available Tasks
 
-|Task|Description|
-|---|---|
-|`setup`|Install dependencies, configure hooks, and migrate|
-|`dev`|Start Django and CSS development processes|
-|`dev:django`|Start Django only|
-|`dev:css`|Start CSS watcher only|
-|`db:makemigrations`|Create database migrations|
-|`db:migrate`|Apply database migrations|
-|`db:show`|Show migration status|
-|`quality:lint`|Run linting and type checks|
-|`quality:format`|Format Python and templates|
-|`quality:fix`|Automatically fix supported issues|
-|`quality:test`|Run application tests|
-|`quality:hooks`|Run all pre-commit hooks|
-|`shell`|Open Django shell|
-|`doctor`|Display installed tool versions|
-|`debug`|Start Django with debugpy|
+| Task                | Description                                        |
+| ------------------- | -------------------------------------------------- |
+| `setup`             | Install dependencies, configure hooks, and migrate |
+| `dev`               | Start Django and CSS development processes         |
+| `dev:django`        | Start Django only                                  |
+| `dev:css`           | Start CSS watcher only                             |
+| `db:makemigrations` | Create database migrations                         |
+| `db:migrate`        | Apply database migrations                          |
+| `db:show`           | Show migration status                              |
+| `quality:lint`      | Run linting and type checks                        |
+| `quality:format`    | Format Python and templates                        |
+| `quality:fix`       | Automatically fix supported issues                 |
+| `quality:test`      | Run application tests                              |
+| `quality:hooks`     | Run all pre-commit hooks                           |
+| `shell`             | Open Django shell                                  |
+| `doctor`            | Display installed tool versions                    |
+| `debug`             | Start Django with debugpy                          |
 
 You can also use task aliases defined in `mise.toml`, such as `mise run test`, `mise run lint`, and `mise run fmt`.

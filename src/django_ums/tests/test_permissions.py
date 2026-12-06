@@ -7,8 +7,8 @@ from django.test import RequestFactory, TestCase
 from django.urls import reverse
 from django_htmx.middleware import HtmxDetails
 
-from accounts.models import User
-from accounts.permissions import has_role, role_required
+from django_ums.models import User
+from django_ums.permissions import has_role, role_required
 
 
 class HasRoleTests(TestCase):

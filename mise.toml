@@ -85,9 +85,9 @@ run = [
 ]
 
 [tasks."quality:test"]
-description = "Run accounts tests"
+description = "Run django_ums tests"
 alias = "test"
-run = "uv run python {{vars.manage}} test accounts.tests"
+run = "uv run python {{vars.manage}} test django_ums.tests"
 
 [tasks."quality:hooks"]
 description = "Run pre-commit hooks on all files"

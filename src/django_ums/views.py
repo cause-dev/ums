@@ -8,12 +8,12 @@ from django.views import View
 from django.views.generic import DetailView, ListView, TemplateView
 from django.views.generic.detail import SingleObjectMixin
 
-from accounts.constants import DEFAULT_ROLE_NAMES
-from accounts.mixins import get_field_name
-from accounts.models import User
-from accounts.permissions import role_required
-from accounts.selectors import get_user_list
-from accounts.services.roles import assign_role
+from django_ums.constants import DEFAULT_ROLE_NAMES
+from django_ums.mixins import get_field_name
+from django_ums.models import User
+from django_ums.permissions import role_required
+from django_ums.selectors import get_user_list
+from django_ums.services.roles import assign_role
 
 
 class ProfileView(LoginRequiredMixin, DetailView):
@@ -187,7 +187,7 @@ class PermissionDeniedView(TemplateView):
 @method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
 class RolesView(LoginRequiredMixin, ListView):
     model = User
-    template_name = "accounts/roles/roles.html"
+    template_name = "django_ums/roles/roles.html"
     context_object_name = "users"
 
     def get_queryset(self):
@@ -208,7 +208,7 @@ class RolesView(LoginRequiredMixin, ListView):
 @method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
 class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
     model = User
-    template_name = "accounts/roles/roles.html"
+    template_name = "django_ums/roles/roles.html"
     context_object_name = "user"
     object: User
 

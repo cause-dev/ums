@@ -6,8 +6,8 @@ from django.shortcuts import render
 from django.urls import reverse
 from django_htmx.http import HttpResponseClientRedirect
 
-from accounts.constants import DEFAULT_ROLE_NAMES
-from accounts.models import User
+from django_ums.constants import DEFAULT_ROLE_NAMES
+from django_ums.models import User
 
 
 def has_role(user: User | AnonymousUser, *roles: str) -> bool:
