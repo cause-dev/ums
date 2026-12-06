@@ -1,128 +1,361 @@
 # User Management System (UMS) with Django
 
-## Setup custom user management on a Django project
+UMS (User Management System) is a Django-based application for managing users, application roles, and access permissions. It provides a centralized way to manage user accounts and control access to application functionality according to assigned roles.
 
-1. Clone the repository:
-```
-git clone git@github.com:cause-dev/ums.git
-```
+The application extends Django's built-in authentication system with a custom user model and an application-level role management system. This keeps user authentication and application authorization distinct, allowing access to be controlled through roles such as Admin and Manager.
 
-2. Create a virtual environment and install dependencies:
-```
-uv sync
-```
+UMS aims to provide a structured and maintainable foundation for user administration, role assignment, and permission enforcement.
 
-3. Add `accounts` to `INSTALLED_APPS` in `settings.py`.
-4. Add `AUTH_USER_MODEL = "accounts.User"` to `settings.py`.
-5. Run `python manage.py makemigrations` and `python manage.py migrate` to create the user model.
+## Requirements
 
-## Authentication
+UMS requires the following software:
 
-`django-allauth` is being used for authentication.
-Follow the official [documentation](https://docs.allauth.org/en/latest/installation/quickstart.html) to set it up.
+- Python 3.12 or later
+- Django 6.1 or later
+- A supported database backend (SQLite is used for development by default)
+- uv for dependency and project management
 
-1. Install `django-allauth` using uv:
-```
-uv add django-allauth
-```
+## Quickstart
 
-2. Make sure `django.template.context_processors.request` is included in `TEMPLATES` context processors in `settings.py`.
-3. Add `allauth.account.auth_backends.AuthenticationBackend` to `AUTHENTICATION_BACKENDS` in `settings.py`.
-4. Add `allauth` and `allauth.account` to `INSTALLED_APPS` in `settings.py` after your custom user app.
-5. Add `allauth.account.middleware.AccountMiddleware` to `MIDDLEWARE` in `settings.py`.
-6. Include `path('accounts/', include('allauth.urls'))` in your project `urls.py`.
-7. Run `python manage.py migrate` to apply the database migrations.
-8. Force user to log in before accessing admin pages by adding:
-```
-from allauth.account.decorators import secure_admin_login
-from django.contrib import admin
+Follow these steps to integrate UMS into an existing Django project.
 
-admin.autodiscover()
-admin.site.login = secure_admin_login(admin.site.login)
+### 1. Install UMS
+
+Install UMS from its Git repository:
+
+```bash
+pip install git+https://github.com:cause-dev/ums.git
 ```
 
-## HTMX
+### 2. Configure installed applications
 
-`django_htmx` is a library that adds HTMX support to Django. You can follow the official [docs](https://django-htmx.readthedocs.io/en/latest/installation.html) to set it up.
-
-1. Install `django_htmx` using uv:
-```
-uv add django_htmx
-```
-
-2. Add `django_htmx` to `INSTALLED_APPS` in `settings.py`.
-3. Add `django_htmx.middleware.HtmxMiddleware` to `MIDDLEWARE` in `settings.py`.
-
-## Role-based permissions
-
-UMS uses Django's built-in `Group` model to manage application roles.
-
-The following default roles are provided:
-
-| Role    | Description                |
-| ------- | -------------------------- |
-| Admin   | Application administration |
-| Manager | User management            |
-| Editor  | Content management         |
-| Viewer  | Read-only content access   |
-
-Use the `role_required()` decorator from `accounts.permissions` to restrict access to views based on a user's role.
-
-### Function-based views
+Add UMS and its required applications to INSTALLED_APPS:
 
 ```python
-from accounts.permissions import role_required
+INSTALLED_APPS = [
+    "accounts",
 
-@role_required("Admin")
-def admin_dashboard(request):
-    ...
+    # Django applications
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+
+    # Third-party applications
+    "allauth",
+    "allauth.account",
+    "django_htmx",
+]
 ```
 
-### Class-based views
+### 3. Configure middleware
 
-Use Django's `method_decorator` to apply `role_required()` to the `dispatch` method. This protects all HTTP methods, including GET and POST.
+Add the required middleware to your MIDDLEWARE setting:
 
 ```python
-from django.utils.decorators import method_decorator
-from django.views import View
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 
-from accounts.permissions import role_required
+    # Django Allauth
+    "allauth.account.middleware.AccountMiddleware",
 
-@method_decorator(role_required("Admin"), name="dispatch")
-class AdminDashboardView(View):
-    ...
+    # HTMX
+    "django_htmx.middleware.HtmxMiddleware",
+]
 ```
 
-### Authentication and mixin ordering
+### 4. Configure the custom user model
 
-When combining authentication and permission mixins in class-based views, always place authentication mixins before permission-related mixins in the inheritance list.
+UMS provides a custom user model. Configure Django to use it:
 
 ```python
-class ProtectedView(
-    LoginRequiredMixin,
-    PermissionRequiredMixin,
-    View,
-):
-    ...
+AUTH_USER_MODEL = "accounts.User"
+```
+**Important**: This setting must be configured before creating and applying the initial database migrations.
+
+### 5. Configure authentication
+
+Configure Django's authentication backends:
+
+```python
+  AUTHENTICATION_BACKENDS = [
+      "allauth.account.auth_backends.AuthenticationBackend",
+  ]
 ```
 
-Authentication mixins should run before permission checks to ensure unauthenticated users are handled correctly.
+Configure Django Allauth account settings:
 
-**Note:** `role_required()` already handles anonymous users, so an additional `LoginRequiredMixin` is not required solely for authentication when using this decorator.
+```python
+ACCOUNT_LOGIN_METHODS = {"email", "username"}
 
-### Permission-denied behavior
+ACCOUNT_SIGNUP_FIELDS = (
+    "username*",
+    "email*",
+    "password1*",
+    "password2*",
+)
 
-UMS handles normal HTTP and HTMX permission failures differently.
+ACCOUNT_UNIQUE_EMAIL = True
+```
 
-| Request                   | Behavior                                               |
-| ------------------------- | ------------------------------------------------------ |
-| Anonymous HTTP request    | Redirect to login                                      |
-| Anonymous HTMX request    | Full-page redirect to login using `HX-Redirect`        |
-| Unauthorized HTTP request | Render the 403 page with HTTP 403                      |
-| Unauthorized HTMX request | Full-page redirect to the 403 page using `HX-Redirect` |
+### 3. Apply migrations
 
-The HTMX permission handling requires `django_htmx.middleware.HtmxMiddleware` to be configured in the host project's `MIDDLEWARE` setting.
+Run Django's migration commands:
 
-The `role_required()` decorator only accepts predefined application roles. Custom groups do not automatically qualify as application roles.
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
 
-For example, a user belonging to the `Marketing` group does not automatically have the `Editor` role.
+### 6. Configure database migrations
+
+Apply the database migrations:
+
+```python
+python manage.py migrate
+```
+
+### 7. Start your Django project
+
+Run the development server:
+
+```python
+python manage.py runserver
+```
+
+UMS is now integrated into your Django project.
+
+## Configuration
+
+UMS requires a few Django settings to be configured before it can be used.
+
+### Custom User Model
+
+UMS provides a custom user model that extends Django's `AbstractUser`. Configure Django to use this model:
+
+```python
+AUTH_USER_MODEL = "accounts.User"
+```
+
+This setting must be configured before the initial database migrations are applied.
+
+### Installed Applications
+
+Add the UMS application to `INSTALLED_APPS`:
+
+```python
+INSTALLED_APPS = [
+    "accounts",
+    # Other Django and third-party applications
+]
+```
+
+### Authentication Backends
+
+If your project uses Django Allauth, configure the authentication backends:
+
+```python
+AUTHENTICATION_BACKENDS = [
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
+```
+
+Additional Allauth settings may be configured according to your authentication requirements.
+
+### Middleware
+
+If you use Django Allauth and HTMX integration, include their required middleware:
+
+```python
+MIDDLEWARE = [
+    # Other Django middleware
+    "allauth.account.middleware.AccountMiddleware",
+    "django_htmx.middleware.HtmxMiddleware",
+]
+```
+
+## URL Configuration
+
+UMS provides URL patterns for its account-related functionality. Include its URL configuration in your project's root URL configuration.
+
+In your project's `config/urls.py`:
+
+```python
+from django.urls import include, path
+
+urlpatterns = [
+    path("accounts/", include("accounts.urls")),
+]
+```
+
+The account-related views will then be accessible under the `/accounts/` URL prefix.
+
+For example, if UMS defines a login route at `login/`, it will be accessible at:
+
+```text
+/accounts/login/
+```
+
+
+## Development
+
+UMS uses [mise](https://mise.jdx.dev/) to manage development tasks and [uv](https://docs.astral.sh/uv/) for Python dependency management. JavaScript dependencies and CSS tooling are managed with [Bun](https://bun.sh/).
+
+### Prerequisites
+
+Make sure the following tools are installed:
+
+- Python
+
+- [mise](https://mise.jdx.dev/)
+
+- [uv](https://docs.astral.sh/uv/)
+
+- [Bun](https://bun.sh/)
+
+- Git
+
+
+### 1. Clone the repository
+
+```
+git clone <repository-url>
+cd ums
+```
+
+### 2. Set up the development environment
+
+Run the setup task:
+
+```
+mise run setup
+```
+
+This task:
+
+- Installs JavaScript dependencies.
+
+- Installs Python dependencies.
+
+- Installs Git pre-commit hooks.
+
+- Applies database migrations.
+
+
+### 3. Start the development environment
+
+Run both the Django development server and CSS watcher:
+
+```
+mise run dev
+```
+
+The Django development server is available at:
+
+```
+http://127.0.0.1:8000/
+```
+
+### 4. Database management
+
+UMS provides tasks for managing database migrations.
+
+Create migrations:
+
+```
+mise run db:makemigrations
+```
+
+Apply migrations:
+
+```
+mise run db:migrate
+```
+
+Check migration status:
+
+```
+mise run db:show
+```
+
+### 5. Run tests
+
+Run the accounts application test suite:
+
+```
+mise run quality:test
+```
+
+### 6. Code quality
+
+Run the configured code quality checks:
+
+```
+mise run quality:lint
+```
+
+Format Python code and templates:
+
+```
+mise run quality:format
+```
+
+Automatically fix supported linting issues:
+
+```
+mise run quality:fix
+```
+
+Run all pre-commit hooks:
+
+```
+mise run quality:hooks
+```
+
+### 7. Django shell
+
+Open the Django interactive shell:
+
+```
+mise run shell
+```
+
+### 8. Debugging
+
+Run the Django development server with `debugpy` enabled:
+
+```
+mise run debug
+```
+
+The debugger listens on port `5678` and waits for a debugger client to attach.
+
+### Available Tasks
+
+|Task|Description|
+|---|---|
+|`setup`|Install dependencies, configure hooks, and migrate|
+|`dev`|Start Django and CSS development processes|
+|`dev:django`|Start Django only|
+|`dev:css`|Start CSS watcher only|
+|`db:makemigrations`|Create database migrations|
+|`db:migrate`|Apply database migrations|
+|`db:show`|Show migration status|
+|`quality:lint`|Run linting and type checks|
+|`quality:format`|Format Python and templates|
+|`quality:fix`|Automatically fix supported issues|
+|`quality:test`|Run application tests|
+|`quality:hooks`|Run all pre-commit hooks|
+|`shell`|Open Django shell|
+|`doctor`|Display installed tool versions|
+|`debug`|Start Django with debugpy|
+
+You can also use task aliases defined in `mise.toml`, such as `mise run test`, `mise run lint`, and `mise run fmt`.
