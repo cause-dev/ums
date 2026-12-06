@@ -141,3 +141,13 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+
+LOGOUT_REDIRECT_URL = "/accounts/login/"
+
+# Django Allauth
+ACCOUNT_LOGIN_METHODS = {"email", "username"}
+
+ACCOUNT_SIGNUP_FIELDS = ("username*", "email*", "password1*", "password2*")
+
+ACCOUNT_UNIQUE_EMAIL = True

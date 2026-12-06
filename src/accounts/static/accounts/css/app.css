@@ -1739,10 +1739,6 @@
       --btn-p: 0.75rem;
       --size: calc(var(--size-field, 0.25rem) * 8);
     }
-    .um\:badge-neutral {
-      --badge-color: var(--color-neutral);
-      --badge-fg: var(--color-neutral-content);
-    }
     .um\:badge-primary {
       --badge-color: var(--color-primary);
       --badge-fg: var(--color-primary-content);
