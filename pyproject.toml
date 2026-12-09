@@ -3,6 +3,7 @@ name = "django-ums"
 version = "0.1.0"
 description = "User Management System"
 readme = "README.md"
+"license" = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "django>=6.1.3",

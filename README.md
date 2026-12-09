@@ -294,3 +294,5 @@ The debugger listens on port `5678` and waits for a debugger client to attach.
 | `debug`             | Start Django with debugpy                          |
 
 You can also use task aliases defined in `mise.toml`, such as `mise run test`, `mise run lint`, and `mise run fmt`.
+
+## License \n Distributed under the MIT License. See LICENSE for more information.
