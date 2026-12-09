@@ -1,4 +1,4 @@
-# User Management System (UMS) with Django
+User Management System (UMS) with Django
 
 UMS (User Management System) is a Django-based application for managing users, application roles, and access permissions. It provides a centralized way to manage user accounts and control access to application functionality according to assigned roles.
 
@@ -123,7 +123,16 @@ Apply the database migrations:
 python manage.py migrate
 ```
 
-### 7. Start your Django project
+### 7. Add application urls
+
+```python
+urlpatterns = [
+    path("accounts/", include("allauth.urls")),
+    path("accounts/", include("django_ums.urls")),
+]
+```
+
+### 8. Start your Django project
 
 Run the development server:
 
@@ -132,78 +141,6 @@ python manage.py runserver
 ```
 
 UMS is now integrated into your Django project.
-
-## Configuration
-
-UMS requires a few Django settings to be configured before it can be used.
-
-### Custom User Model
-
-UMS provides a custom user model that extends Django's `AbstractUser`. Configure Django to use this model:
-
-```python
-AUTH_USER_MODEL = "django_ums.User"
-```
-
-This setting must be configured before the initial database migrations are applied.
-
-### Installed Applications
-
-Add the UMS application to `INSTALLED_APPS`:
-
-```python
-INSTALLED_APPS = [
-    "django_ums",
-    # Other Django and third-party applications
-]
-```
-
-### Authentication Backends
-
-If your project uses Django Allauth, configure the authentication backends:
-
-```python
-AUTHENTICATION_BACKENDS = [
-    "allauth.account.auth_backends.AuthenticationBackend",
-]
-```
-
-Additional Allauth settings may be configured according to your authentication requirements.
-
-### Middleware
-
-If you use Django Allauth and HTMX integration, include their required middleware:
-
-```python
-MIDDLEWARE = [
-    # Other Django middleware
-    "allauth.account.middleware.AccountMiddleware",
-    "django_htmx.middleware.HtmxMiddleware",
-]
-```
-
-## URL Configuration
-
-UMS provides URL patterns for its account-related functionality. Include its URL configuration in your project's root URL configuration.
-
-In your project's `config/urls.py`:
-
-```python
-from django.urls import include, path
-
-urlpatterns = [
-    path("accounts/", include("allauth.urls")),
-    path("accounts/", include("django_ums.urls")),
-]
-```
-
-The account-related views will then be accessible under the `/accounts/` URL prefix.
-
-For example, if UMS defines a login route at `login/`, it will be accessible at:
-
-```text
-/accounts/login/
-```
 
 ## Development
 
@@ -226,7 +163,7 @@ Make sure the following tools are installed:
 ### 1. Clone the repository
 
 ```
-git clone <repository-url>
+git clone https://github.com/cause-dev/ums.git
 cd ums
 ```
 
