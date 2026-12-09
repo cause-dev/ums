@@ -39,8 +39,8 @@ jobs:
       - name: Run tests
         run: mise run quality:test
 
-      - name: Build distributions
-        run: uv build
+      - name: Build and validate distributions
+        run: mise run build
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

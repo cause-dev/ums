@@ -117,3 +117,22 @@ run = "uv run python -m debugpy --listen 5678 --wait-for-client {{vars.manage}} 
 
 [tools]
 pre-commit = "latest"
+
+# ---------- build ----------
+[tasks."build:clean"]
+description = "Remove previous build artifacts"
+run = "rm -rf dist build"
+
+[tasks."build:package"]
+description = "Build wheel and source distribution"
+depends = ["build:clean"]
+run = "uv build"
+
+[tasks."build:check"]
+description = "Validate package distributions"
+depends = ["build:package"]
+run = "uvx twine check dist/*"
+
+[tasks.build]
+description = "Build and validate package distributions"
+depends = ["build:check"]
