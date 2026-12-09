@@ -24,7 +24,7 @@ Follow these steps to integrate UMS into an existing Django project.
 Install UMS from its Git repository:
 
 ```bash
-pip install git+https://github.com:cause-dev/ums.git
+pip install django_ums
 ```
 
 ### 2. Configure installed applications
@@ -104,15 +104,6 @@ ACCOUNT_SIGNUP_FIELDS = (
 )
 
 ACCOUNT_UNIQUE_EMAIL = True
-```
-
-### 3. Apply migrations
-
-Run Django's migration commands:
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
 ```
 
 ### 6. Configure database migrations
