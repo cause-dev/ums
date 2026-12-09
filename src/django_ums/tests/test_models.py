@@ -2,13 +2,13 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
-from accounts.models import User
+from django_ums.models import User
 
 
 class UserModelTests(TestCase):
     def test_auth_user_model_setting(self):
         """AUTH_USER_MODEL should point to the custom User model."""
-        self.assertEqual(settings.AUTH_USER_MODEL, "accounts.User")
+        self.assertEqual(settings.AUTH_USER_MODEL, "django_ums.User")
         self.assertEqual(User, User)
 
     def test_create_user(self):

@@ -1,4 +1,4 @@
-# User Management System (UMS) with Django
+User Management System (UMS) with Django
 
 UMS (User Management System) is a Django-based application for managing users, application roles, and access permissions. It provides a centralized way to manage user accounts and control access to application functionality according to assigned roles.
 
@@ -24,7 +24,7 @@ Follow these steps to integrate UMS into an existing Django project.
 Install UMS from its Git repository:
 
 ```bash
-pip install git+https://github.com:cause-dev/ums.git
+pip install django_ums
 ```
 
 ### 2. Configure installed applications
@@ -33,7 +33,7 @@ Add UMS and its required applications to INSTALLED_APPS:
 
 ```python
 INSTALLED_APPS = [
-    "accounts",
+    "django_ums",
 
     # Django applications
     "django.contrib.admin",
@@ -77,7 +77,7 @@ MIDDLEWARE = [
 UMS provides a custom user model. Configure Django to use it:
 
 ```python
-AUTH_USER_MODEL = "accounts.User"
+AUTH_USER_MODEL = "django_ums.User"
 ```
 **Important**: This setting must be configured before creating and applying the initial database migrations.
 
@@ -106,15 +106,6 @@ ACCOUNT_SIGNUP_FIELDS = (
 ACCOUNT_UNIQUE_EMAIL = True
 ```
 
-### 3. Apply migrations
-
-Run Django's migration commands:
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
-
 ### 6. Configure database migrations
 
 Apply the database migrations:
@@ -123,7 +114,16 @@ Apply the database migrations:
 python manage.py migrate
 ```
 
-### 7. Start your Django project
+### 7. Add application urls
+
+```python
+urlpatterns = [
+    path("accounts/", include("allauth.urls")),
+    path("accounts/", include("django_ums.urls")),
+]
+```
+
+### 8. Start your Django project
 
 Run the development server:
 
@@ -132,78 +132,6 @@ python manage.py runserver
 ```
 
 UMS is now integrated into your Django project.
-
-## Configuration
-
-UMS requires a few Django settings to be configured before it can be used.
-
-### Custom User Model
-
-UMS provides a custom user model that extends Django's `AbstractUser`. Configure Django to use this model:
-
-```python
-AUTH_USER_MODEL = "accounts.User"
-```
-
-This setting must be configured before the initial database migrations are applied.
-
-### Installed Applications
-
-Add the UMS application to `INSTALLED_APPS`:
-
-```python
-INSTALLED_APPS = [
-    "accounts",
-    # Other Django and third-party applications
-]
-```
-
-### Authentication Backends
-
-If your project uses Django Allauth, configure the authentication backends:
-
-```python
-AUTHENTICATION_BACKENDS = [
-    "allauth.account.auth_backends.AuthenticationBackend",
-]
-```
-
-Additional Allauth settings may be configured according to your authentication requirements.
-
-### Middleware
-
-If you use Django Allauth and HTMX integration, include their required middleware:
-
-```python
-MIDDLEWARE = [
-    # Other Django middleware
-    "allauth.account.middleware.AccountMiddleware",
-    "django_htmx.middleware.HtmxMiddleware",
-]
-```
-
-## URL Configuration
-
-UMS provides URL patterns for its account-related functionality. Include its URL configuration in your project's root URL configuration.
-
-In your project's `config/urls.py`:
-
-```python
-from django.urls import include, path
-
-urlpatterns = [
-    path("accounts/", include("accounts.urls")),
-]
-```
-
-The account-related views will then be accessible under the `/accounts/` URL prefix.
-
-For example, if UMS defines a login route at `login/`, it will be accessible at:
-
-```text
-/accounts/login/
-```
-
 
 ## Development
 
@@ -223,11 +151,10 @@ Make sure the following tools are installed:
 
 - Git
 
-
 ### 1. Clone the repository
 
 ```
-git clone <repository-url>
+git clone https://github.com/cause-dev/ums.git
 cd ums
 ```
 
@@ -248,7 +175,6 @@ This task:
 - Installs Git pre-commit hooks.
 
 - Applies database migrations.
-
 
 ### 3. Start the development environment
 
@@ -288,7 +214,7 @@ mise run db:show
 
 ### 5. Run tests
 
-Run the accounts application test suite:
+Run the django_ums application test suite:
 
 ```
 mise run quality:test
@@ -340,22 +266,24 @@ The debugger listens on port `5678` and waits for a debugger client to attach.
 
 ### Available Tasks
 
-|Task|Description|
-|---|---|
-|`setup`|Install dependencies, configure hooks, and migrate|
-|`dev`|Start Django and CSS development processes|
-|`dev:django`|Start Django only|
-|`dev:css`|Start CSS watcher only|
-|`db:makemigrations`|Create database migrations|
-|`db:migrate`|Apply database migrations|
-|`db:show`|Show migration status|
-|`quality:lint`|Run linting and type checks|
-|`quality:format`|Format Python and templates|
-|`quality:fix`|Automatically fix supported issues|
-|`quality:test`|Run application tests|
-|`quality:hooks`|Run all pre-commit hooks|
-|`shell`|Open Django shell|
-|`doctor`|Display installed tool versions|
-|`debug`|Start Django with debugpy|
+| Task                | Description                                        |
+| ------------------- | -------------------------------------------------- |
+| `setup`             | Install dependencies, configure hooks, and migrate |
+| `dev`               | Start Django and CSS development processes         |
+| `dev:django`        | Start Django only                                  |
+| `dev:css`           | Start CSS watcher only                             |
+| `db:makemigrations` | Create database migrations                         |
+| `db:migrate`        | Apply database migrations                          |
+| `db:show`           | Show migration status                              |
+| `quality:lint`      | Run linting and type checks                        |
+| `quality:format`    | Format Python and templates                        |
+| `quality:fix`       | Automatically fix supported issues                 |
+| `quality:test`      | Run application tests                              |
+| `quality:hooks`     | Run all pre-commit hooks                           |
+| `shell`             | Open Django shell                                  |
+| `doctor`            | Display installed tool versions                    |
+| `debug`             | Start Django with debugpy                          |
 
 You can also use task aliases defined in `mise.toml`, such as `mise run test`, `mise run lint`, and `mise run fmt`.
+
+## License \n Distributed under the MIT License. See LICENSE for more information.

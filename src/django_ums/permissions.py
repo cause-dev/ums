@@ -6,8 +6,8 @@ from django.shortcuts import render
 from django.urls import reverse
 from django_htmx.http import HttpResponseClientRedirect
 
-from accounts.constants import DEFAULT_ROLE_NAMES
-from accounts.models import User
+from django_ums.constants import DEFAULT_ROLE_NAMES
+from django_ums.models import User
 
 
 def has_role(user: User | AnonymousUser, *roles: str) -> bool:
@@ -43,7 +43,7 @@ def role_required(*roles: str):
 
 def permission_denied_response(request):
     if not request.htmx:
-        return render(request, "account/403.html", status=403)
+        return render(request, "django_ums/403.html", status=403)
     else:
         url = reverse("four_zero_three")
         return HttpResponseClientRedirect(redirect_to=url)
