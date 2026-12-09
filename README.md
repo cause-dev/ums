@@ -192,6 +192,7 @@ In your project's `config/urls.py`:
 from django.urls import include, path
 
 urlpatterns = [
+    path("accounts/", include("allauth.urls")),
     path("accounts/", include("django_ums.urls")),
 ]
 ```
