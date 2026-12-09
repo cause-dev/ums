@@ -24,7 +24,7 @@ Follow these steps to integrate UMS into an existing Django project.
 Install UMS from its Git repository:
 
 ```bash
-pip install django_ums
+pip install django-ums
 ```
 
 ### 2. Configure installed applications
