@@ -1,0 +1,95 @@
+{% extends "django_ums/base.html" %}
+{% block title %}
+    Login - {{ section.title }}
+{% endblock title %}
+{% block content %}
+    <div class="um:flex um:max-w-96 um:flex-1 um:flex-col um:justify-center">
+        <div class="um:mb-6">
+            <h1 class="um:text-fg um:w-full um:text-[1.375rem] um:font-bold">Sign in to Django UMS</h1>
+            <p class="um:text-muted um:w-full um:text-sm">Welcome back. Enter your details below.</p>
+        </div>
+        <form
+            method="post"
+            action="{% url "account_login" %}"
+        >
+            <div class="um:bg-card um:border-card-border um:mb-4 um:w-full um:rounded-xl um:border">
+                <div
+                    class="
+                        um:border-card-border um:focus-within:ring-focus um:relative um:flex um:flex-col um:rounded-t-xl
+                        um:border-b um:px-3 um:py-2 um:focus-within:z-10
+                        um:focus-within:ring-2
+                    "
+                >
+                    <label
+                        for="{{ form.login.id_for_label }}"
+                        class="um:text-muted um:pb-2 um:text-[11px]"
+                    >{{ form.login.label }}</label>
+                    <input
+                        type="{{ form.login.field.widget.input_type }}"
+                        name="{{ form.login.name }}"
+                        id="{{ form.login.id_for_label }}"
+                        placeholder="{{ form.login.field.widget.attrs.placeholder }}"
+                        class="
+                            um:text-fg um:appearance-none um:border-none um:bg-transparent um:p-0
+                            um:text-sm um:outline-none
+                            um:focus:ring-0 um:focus:outline-none
+                        "
+                    >
+                </div>
+                <div
+                    class="
+                        um:focus-within:ring-focus um-relative um:flex um:flex-col um:rounded-b-xl
+                        um:px-3 um:py-2 um:focus-within:z-10
+                        um:focus-within:ring-2
+                    "
+                >
+                    <label
+                        for="{{ form.password.id_for_label }}"
+                        class="um:text-muted um:pb-2 um:text-[11px]"
+                    >{{ form.password.label }}</label>
+                    <input
+                        type="{{ form.password.field.widget.input_type }}"
+                        name="{{ form.password.name }}"
+                        id="{{ form.password.id_for_label }}"
+                        placeholder="{{ form.password.field.widget.attrs.placeholder }}"
+                        class="
+                            um:text-fg um:appearance-none um:border-none um:bg-transparent um:p-0
+                            um:text-sm um:outline-none
+                            um:focus:ring-0 um:focus:outline-none
+                        "
+                    >
+                </div>
+            </div>
+            <div class="um:mb-6 um:flex um:justify-between">
+                <div class="um:flex um:items-center um:gap-1">
+                    <input
+                        type="{{ form.remember.field.widget.input_type }}"
+                        id="{{ form.remember.id_for_label }}"
+                        name="{{ form.remember.name }}"
+                    >
+                    <label
+                        for="{{ form.remember.id_for_label }}"
+                        class="um:text-muted-ligt um:text-[13px]"
+                    >{{ form.remember.label }}</label>
+                </div>
+                <a
+                    href="#"
+                    class="
+                        um:text-links um:hover:text-links-hover um:text-[13px]
+                        um:font-medium um:no-underline
+                    "
+                >Forgot password?</a>
+            </div>
+
+            <button
+                type="submit"
+                class="
+                    um:bg-primary um:text-fg um:hover:ring-primary um:w-full um:cursor-pointer um:rounded-full
+                    um:px-4 um:py-3 um:text-sm um:font-bold um:hover:ring-2
+                "
+            >
+                Login
+            </button>
+        </form>
+    </div>
+{% endblock content %}
