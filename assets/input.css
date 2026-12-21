@@ -16,17 +16,33 @@
     logs: false;
 }
 
+@theme {
+    --color-bg: #242424;
+    --color-fg: #ffff;
+    --color-muted: #9a9996;
+    --color-muted-ligt: #deddda;
+    --color-card: #303030;
+    --color-card-border: #454545;
+    --color-focus: #3584e4bf;
+    --color-links: #62a0ea;
+    --color-links-hover: #79b0f2;
+    --color-primary: #3584e4;
+}
+
 @plugin "daisyui/theme" {
     name: "dark";
     prefersdark: true;
     color-scheme: dark;
 
+    --color-bg: #242424;
+    --color-fg: #ffff;
+    --color-muted: #9a9996;
+    --color-card: #303030;
     --color-base-100: #05090c;
     --color-base-200: #0d141b;
     --color-base-300: #17232e;
     --color-base-content: #e0e7ef;
 
-    --color-primary: #9dbadb;
     --color-primary-content: #05090c;
 
     --color-secondary: #274f7d;
@@ -51,6 +67,17 @@
         font-size: 1rem;
         font-family:
             "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+    }
+
+    .um-theme button,
+    .um-theme [type="button"],
+    .um-theme [type="submit"] {
+        font-family: inherit;
+        font-size: 100%;
+        color: inherit;
+        background-color: transparent;
+        border: 0;
+        cursor: pointer;
     }
 }
 
