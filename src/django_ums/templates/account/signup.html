@@ -1,0 +1,137 @@
+{% extends "django_ums/base.html" %}
+{% block title %}
+    SignUp - {{ section.title }}
+{% endblock title %}
+{% block content %}
+    <div
+        class="
+            um:flex um:max-w-96 um:flex-1 um:flex-col um:justify-center
+            um:sm:rounded-3xl um:sm:border um:sm:border-white/10
+            um:sm:p-6 um:sm:shadow-inner
+        "
+    >
+        <div class="um:mb-6">
+            <h1 class="um:text-fg um:w-full um:text-[1.375rem] um:font-bold">Sign in to Django UMS</h1>
+            <p class="um:text-muted um:w-full um:text-sm">Welcome back. Enter your details below.</p>
+        </div>
+        <form
+            method="post"
+            action="{% url "account_signup" %}"
+        >
+            {% csrf_token %}
+            <div class="um:bg-card um:border-card-border um:mb-4 um:w-full um:rounded-xl um:border">
+                <div
+                    class="
+                        um:border-card-border um:focus-within:ring-focus um:relative um:flex um:flex-col um:rounded-t-xl
+                        um:border-b um:px-3 um:py-2 um:focus-within:z-10
+                        um:focus-within:ring-2
+                    "
+                >
+                    <label
+                        for="{{ form.username.id_for_label }}"
+                        class="um:text-muted um:pb-2 um:text-[11px]"
+                    >{{ form.username.label }}</label>
+                    <input
+                        type="{{ form.username.field.widget.input_type }}"
+                        name="{{ form.userame.name }}"
+                        id="{{ form.username.id_for_label }}"
+                        placeholder="{{ form.username.field.widget.attrs.placeholder }}"
+                        class="
+                            um:text-fg um:appearance-none um:border-none um:bg-transparent um:p-0
+                            um:text-sm um:outline-none
+                            um:focus:ring-0 um:focus:outline-none
+                        "
+                    >
+                </div>
+                <div
+                    class="
+                        um:border-card-border um:focus-within:ring-focus um:relative um:flex um:flex-col
+                        um:border-b um:px-3 um:py-2 um:focus-within:z-10
+                        um:focus-within:ring-2
+                    "
+                >
+                    <label
+                        for="{{ form.email.id_for_label }}"
+                        class="um:text-muted um:pb-2 um:text-[11px]"
+                    >{{ form.email.label }}</label>
+                    <input
+                        type="{{ form.email.field.widget.input_type }}"
+                        name="{{ form.email.name }}"
+                        id="{{ form.email.id_for_label }}"
+                        placeholder="{{ form.email.field.widget.attrs.placeholder }}"
+                        class="
+                            um:text-fg um:appearance-none um:border-none um:bg-transparent um:p-0
+                            um:text-sm um:outline-none
+                            um:focus:ring-0 um:focus:outline-none
+                        "
+                    >
+                </div>
+                <div
+                    class="
+                        um:focus-within:ring-focus um:border-card-border um-relative um:flex
+                        um:flex-col um:border-b um:px-3 um:py-2 um:focus-within:z-10
+                        um:focus-within:ring-2
+                    "
+                >
+                    <label
+                        for="{{ form.password1.id_for_label }}"
+                        class="um:text-muted um:pb-2 um:text-[11px]"
+                    >{{ form.password1.label }}</label>
+                    <input
+                        type="{{ form.password1.field.widget.input_type }}"
+                        name="{{ form.password1.name }}"
+                        id="{{ form.password1.id_for_label }}"
+                        placeholder="{{ form.password1.field.widget.attrs.placeholder }}"
+                        class="
+                            um:text-fg um:appearance-none um:border-none um:bg-transparent um:p-0
+                            um:text-sm um:outline-none
+                            um:focus:ring-0 um:focus:outline-none
+                        "
+                    >
+                </div>
+                <div
+                    class="
+                        um:focus-within:ring-focus um-relative um:flex um:flex-col um:rounded-b-xl
+                        um:px-3 um:py-2 um:focus-within:z-10
+                        um:focus-within:ring-2
+                    "
+                >
+                    <label
+                        for="{{ form.password2.id_for_label }}"
+                        class="um:text-muted um:pb-2 um:text-[11px]"
+                    >{{ form.password2.label }}</label>
+                    <input
+                        type="{{ form.password2.field.widget.input_type }}"
+                        name="{{ form.password2.name }}"
+                        id="{{ form.password2.id_for_label }}"
+                        placeholder="{{ form.password2.field.widget.attrs.placeholder }}"
+                        class="
+                            um:text-fg um:appearance-none um:border-none um:bg-transparent um:p-0
+                            um:text-sm um:outline-none
+                            um:focus:ring-0 um:focus:outline-none
+                        "
+                    >
+                </div>
+            </div>
+
+            <div class="um:mb-4 um:flex um:justify-between">
+                <p class="um:text-muted-ligt um:text-[13px]">
+                    Already have an account? <a
+                        href="{% url "account_login" %}"
+                        class="um:text-links um:hover:text-links-hover um:font-medium um:no-underline"
+                    >Login</a>
+                </p>
+            </div>
+
+            <button
+                type="submit"
+                class="
+                    um:bg-primary um:text-fg um:hover:ring-primary um:w-full um:cursor-pointer um:rounded-full
+                    um:px-4 um:py-3 um:text-sm um:font-bold um:hover:ring-2
+                "
+            >
+                Sign Up
+            </button>
+        </form>
+    </div>
+{% endblock content %}
