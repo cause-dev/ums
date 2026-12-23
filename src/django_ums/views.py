@@ -25,6 +25,27 @@ class ProfileView(LoginRequiredMixin, DetailView):
     def get_object(self, queryset=None):
         return self.request.user
 
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        user = self.get_object()
+
+        # Choose which fields to display
+        fields_to_show = ["display_name", "username", "email"]
+
+        profile_fields = []
+        for field_name in fields_to_show:
+            field = user._meta.get_field(field_name)
+            profile_fields.append(
+                {
+                    "label": field.verbose_name.title(),
+                    "value": getattr(user, field_name),
+                }
+            )
+
+        context["profile_fields"] = profile_fields
+        print(context, flush=True)
+        return context
+
 
 class UserFieldView(LoginRequiredMixin, DetailView):
     """Render the display partial for a field on an accessible user."""
