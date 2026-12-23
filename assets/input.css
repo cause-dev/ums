@@ -27,6 +27,7 @@
     --color-links: #62a0ea;
     --color-links-hover: #79b0f2;
     --color-primary: #3584e4;
+    --color-destructive: #e01b24;
 }
 
 @plugin "daisyui/theme" {

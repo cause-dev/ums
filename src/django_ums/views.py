@@ -1,7 +1,9 @@
 from typing import cast
 
+from allauth.account.views import LogoutView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.forms import modelform_factory
+from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.utils.decorators import method_decorator
 from django.views import View
@@ -14,6 +16,7 @@ from django_ums.models import User
 from django_ums.permissions import role_required
 from django_ums.selectors import get_user_list
 from django_ums.services.roles import assign_role
+from django_ums.utils import hx_redirect
 
 
 class ProfileView(LoginRequiredMixin, DetailView):
@@ -24,6 +27,27 @@ class ProfileView(LoginRequiredMixin, DetailView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
+    def get_context_data(self, *args, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        user = self.get_object()
+
+        # Choose which fields to display
+        fields_to_show = ["display_name", "username", "email"]
+
+        profile_fields = []
+        for field_name in fields_to_show:
+            field = user._meta.get_field(field_name)
+            profile_fields.append(
+                {
+                    "label": field.verbose_name.title(),
+                    "field_name": field_name,
+                    "value": getattr(user, field_name),
+                }
+            )
+
+        context["profile_fields"] = profile_fields
+        return context
 
 
 class UserFieldView(LoginRequiredMixin, DetailView):
@@ -40,15 +64,23 @@ class UserFieldView(LoginRequiredMixin, DetailView):
         data = get_user_list(queryset=qs, user=user)
         return data
 
-    def get_context_data(self, *args, **kwargs):
-        context = super().get_context_data(*args, **kwargs)
-        field_name = self.kwargs.get("field_name")
-        context["field_name"] = field_name
-        context["field_value"] = getattr(self.object, field_name)
-        return context
+    def get_context_data(self, **kwargs):
+        field_name = get_field_name(
+            field_name=self.kwargs.get("field_name", ""),
+            user=cast(User, self.request.user),
+            target=self.object,
+        )
+        field = self.object._meta.get_field(field_name)
+
+        return super().get_context_data(
+            field_name=field_name,
+            value=getattr(self.object, field_name),
+            label=field.verbose_name.title(),
+            **kwargs,
+        )
 
     def get_template_names(self):
-        return (f"{self.template_name}#field-display",)
+        return (f"{self.template_name}#field_display",)
 
 
 class UserFieldInputView(LoginRequiredMixin, DetailView):
@@ -66,18 +98,22 @@ class UserFieldInputView(LoginRequiredMixin, DetailView):
         return data
 
     def get_template_names(self):
-        return (f"{self.template_name}#field-form",)
+        return (f"{self.template_name}#field_form",)
 
     def get_context_data(self, *args, **kwargs):
-        context = super().get_context_data(*args, **kwargs)
         field_name = get_field_name(
             field_name=self.kwargs.get("field_name", ""),
             user=cast(User, self.request.user),
             target=self.object,
         )
-        context["field_name"] = field_name
-        context["field_value"] = getattr(self.object, field_name)
-        return context
+        field = self.object._meta.get_field(field_name)
+
+        return super().get_context_data(
+            field_name=field_name,
+            value=getattr(self.object, field_name),
+            label=field.verbose_name.title(),
+            **kwargs,
+        )
 
 
 class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
@@ -98,8 +134,8 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
         is_active_field = self.kwargs.get("field_name", "") == "is_active"
 
         partial_template = {
-            "display": f"{self.template_name}#field-display",
-            "edit": f"{self.template_name}#field-form",
+            "display": f"{self.template_name}#field_display",
+            "edit": f"{self.template_name}#field_form",
         }
 
         if is_active_field:
@@ -113,15 +149,19 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
         return partial_template
 
     def get_context_data(self, *args, **kwargs):
-        context = super().get_context_data(*args, **kwargs)
         field_name = get_field_name(
-            field_name=self.kwargs.get("field_name"),
+            field_name=self.kwargs.get("field_name", ""),
             user=cast(User, self.request.user),
             target=self.object,
         )
-        context["field_name"] = field_name
-        context["field_value"] = getattr(self.object, field_name)
-        return context
+        field = self.object._meta.get_field(field_name)
+
+        return super().get_context_data(
+            field_name=field_name,
+            value=getattr(self.object, field_name),
+            label=field.verbose_name.title(),
+            **kwargs,
+        )
 
     def post(self, request, *args, **kwargs):
         self.object = cast(User, self.get_object())
@@ -136,7 +176,7 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
             fields=[field_name],
         )
         form_data = {
-            field_name: request.POST.get("value", ""),
+            field_name: request.POST.get(field_name, ""),
         }
 
         form = form_class(data=form_data, instance=self.object)
@@ -238,3 +278,11 @@ class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
             f"{self.template_name}#roles_row",
             self.get_context_data(*args, **kwargs),
         )
+
+
+class HTMXLogoutView(LogoutView):
+    def post(self, *args, **kwargs):
+        response = super().post(*args, **kwargs)
+        if isinstance(response, HttpResponseRedirect):
+            return hx_redirect(self.request, response.url)
+        return response
