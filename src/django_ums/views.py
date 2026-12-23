@@ -65,14 +65,22 @@ class UserFieldView(LoginRequiredMixin, DetailView):
         return data
 
     def get_context_data(self, *args, **kwargs):
-        context = super().get_context_data(*args, **kwargs)
-        field_name = self.kwargs.get("field_name")
-        context["field_name"] = field_name
-        context["field_value"] = getattr(self.object, field_name)
-        return context
+        field_name = get_field_name(
+            field_name=self.kwargs.get("field_name", ""),
+            user=cast(User, self.request.user),
+            target=self.object,
+        )
+        field = self.object._meta.get_field(field_name)
+
+        return super().get_context_data(
+            field_name=field_name,
+            value=getattr(self.object, field_name),
+            label=field.verbose_name.title(),
+            **kwargs,
+        )
 
     def get_template_names(self):
-        return (f"{self.template_name}#field-display",)
+        return (f"{self.template_name}#field_display",)
 
 
 class UserFieldInputView(LoginRequiredMixin, DetailView):
@@ -90,18 +98,22 @@ class UserFieldInputView(LoginRequiredMixin, DetailView):
         return data
 
     def get_template_names(self):
-        return (f"{self.template_name}#field-form",)
+        return (f"{self.template_name}#field_form",)
 
     def get_context_data(self, *args, **kwargs):
-        context = super().get_context_data(*args, **kwargs)
         field_name = get_field_name(
             field_name=self.kwargs.get("field_name", ""),
             user=cast(User, self.request.user),
             target=self.object,
         )
-        context["field_name"] = field_name
-        context["field_value"] = getattr(self.object, field_name)
-        return context
+        field = self.object._meta.get_field(field_name)
+
+        return super().get_context_data(
+            field_name=field_name,
+            value=getattr(self.object, field_name),
+            label=field.verbose_name.title(),
+            **kwargs,
+        )
 
 
 class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
@@ -122,7 +134,7 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
         is_active_field = self.kwargs.get("field_name", "") == "is_active"
 
         partial_template = {
-            "display": f"{self.template_name}#field-display",
+            "display": f"{self.template_name}#field_display",
             "edit": f"{self.template_name}#field-form",
         }
 

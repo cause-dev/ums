@@ -12,13 +12,15 @@
             <h1 class="um:text-fg um:text-[22px] um:font-bold">{{ object.display_name|default:object.username }}</h1>
             <div class="um:text-muted um:text-[14px]">@{{ object.username }}</div>
         </div>
-        <div>
+        <div class="um:mb-3">
             <div class="um:text-fg um:mb-2 um:text-[13px] um:font-bold">Account Details</div>
-            <dl class="um:bg-card um:border-card-border um:h-43.5 um:w-82 um:rounded-xl um:border">
+            <div class="um:bg-card um:border-card-border um:w-82 um:rounded-xl um:border">
                 {% for item in profile_fields %}
-                    {% partial field_display %}
+                    {% with label=item.label value=item.value field_name=item.field_name %}
+                        {% partial field_display %}
+                    {% endwith %}
                 {% endfor %}
-            </dl>
+            </div>
         </div>
 
         <button
@@ -43,12 +45,12 @@
             "
         >
             <div>
-                <dt class="um:text-muted um:mb-1 um:text-[11px]">{{ item.label }}</dt>
-                <dd class="um:text-fg um:ml-0 um:text-[14px]">{{ item.value|default:"None" }}</dd>
+                <div class="um:text-muted um:mb-1 um:text-[11px]">{{ label }}</div>
+                <div class="um:text-fg um:ml-0 um:text-[14px]">{{ value|default:"None" }}</div>
             </div>
             <button
                 type="button"
-                hx-get="{% url 'user_input_field' object.pk item.field_name %}"
+                hx-get="{% url 'user_input_field' object.pk field_name %}"
                 class="um:text-[11px]"
             >
                 Edit
@@ -56,69 +58,63 @@
         </div>
     {% endpartialdef field_display %}
 
-    {% partialdef field-form %}
+    {% partialdef field_form %}
         <form
             hx-post="{% url 'user_update_field' object.pk field_name %}"
             hx-target="this"
             hx-swap="outerHTML"
-            class="um:bg-base-200/50 um:space-y-2.5 um:px-4 um:py-3.5"
+            class="
+                um:border-card-border um:focus-within:ring-focus um:flex
+                um:items-center um:justify-between um:border-b um:px-4
+                um:py-3 um:first:rounded-t-xl um:last:rounded-b-xl um:last:border-b-0
+                um:focus-within:z-10 um:focus-within:ring-2
+            "
         >
             {% csrf_token %}
 
-            <div class="um:text-base-content/70 um:text-xs um:font-medium">
-                {{ label }}
+            <div>
+                <label
+                    for="{{ label }}"
+                    class="um:text-muted um:block um:pb-2 um:text-[11px]"
+                >{{ label }}</label>
+                <input
+                    type="text"
+                    name="{{ field_name }}"
+                    id="{{ label }}"
+                    value="{{ value }}"
+                    required
+                    autofocus
+                    class="
+                        um:text-fg um:appearance-none um:border-none um:bg-transparent um:p-0
+                        um:text-sm um:outline-none
+                        um:focus:ring-0 um:focus:outline-none
+                    "
+                >
             </div>
-
-            <div class="um:flex um:flex-col um:items-stretch um:gap-2 um:sm:flex-row um:sm:items-start">
-                <div class="um:grow">
-                    <label
-                        class="um:input um:input-sm um:validator um:bg-base-100 um:border-base-300 um:w-full um:rounded-lg"
-                    >
-                        <svg class="um:h-[1em] um:opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <g
-                                stroke-linejoin="round"
-                                stroke-linecap="round"
-                                stroke-width="2.5"
-                                fill="none"
-                                stroke="currentColor"
-                            >
-                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                                <circle cx="12" cy="7" r="4" />
-                            </g>
-                        </svg>
-                        <input
-                            type="text"
-                            name="value"
-                            required
-                            autofocus
-                            value="{{ field_value }}"
-                            pattern="[A-Za-z][A-Za-z0-9\-]*"
-                            minlength="3"
-                            maxlength="30"
-                            title="Only letters, numbers or dash"
-                        >
-                    </label>
-                    <p class="um:validator-hint um:mt-1 um:text-xs">
-                        Must be 3 to 30 characters containing only letters, numbers or dash
-                    </p>
-                </div>
-
-                <div class="um:flex um:shrink-0 um:items-center um:justify-end um:gap-1.5">
-                    <button
-                        type="button"
-                        hx-get="{% url 'user_view_field' object.pk field_name %}"
-                        class="um:btn um:btn-ghost um:btn-sm um:rounded-lg"
-                    >
-                        Cancel
-                    </button>
-                    <button
-                        type="submit"
-                        class="um:btn um:btn-primary um:btn-sm um:rounded-lg"
-                    >
-                        Save
-                    </button>
-                </div>
+            <div class="um:flex um:items-center um:gap-0.5">
+                <button type="submit" class="um:text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <title>tick-circle-bold</title>
+                        <path
+                            fill="currentColor"
+                            d="M12 2C6.49 2 2 6.49 2 12C2 17.51 6.49 22 12 22C17.51 22 22 17.51 22 12C22 6.49 17.51 2 12 2ZM16.78 9.7L11.11 15.37C10.97 15.51 10.78 15.59 10.58 15.59C10.38 15.59 10.19 15.51 10.05 15.37L7.22 12.54C6.93 12.25 6.93 11.77 7.22 11.48C7.51 11.19 7.99 11.19 8.28 11.48L10.58 13.78L15.72 8.64C16.01 8.35 16.49 8.35 16.78 8.64C17.07 8.93 17.07 9.4 16.78 9.7Z"
+                        />
+                    </svg>
+                </button>
+                <button
+                    type="button"
+                    hx-get="{% url 'user_view_field' object.pk field_name %}"
+                    class="um:text-destructive/60"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+                        <title>cancel</title>
+                        <path
+                            fill="currentColor"
+                            d="m8.4 17l3.6-3.6l3.6 3.6l1.4-1.4l-3.6-3.6L17 8.4L15.6 7L12 10.6L8.4 7L7 8.4l3.6 3.6L7 15.6zm3.6 5q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"
+                        />
+                    </svg>
+                </button>
             </div>
         </form>
-    {% endpartialdef field-form %}
+    {% endpartialdef field_form %}
 {% endblock content %}
