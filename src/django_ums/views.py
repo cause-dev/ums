@@ -1,7 +1,9 @@
 from typing import cast
 
+from allauth.account.views import LogoutView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.forms import modelform_factory
+from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.utils.decorators import method_decorator
 from django.views import View
@@ -14,6 +16,7 @@ from django_ums.models import User
 from django_ums.permissions import role_required
 from django_ums.selectors import get_user_list
 from django_ums.services.roles import assign_role
+from django_ums.utils import hx_redirect
 
 
 class ProfileView(LoginRequiredMixin, DetailView):
@@ -259,3 +262,11 @@ class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
             f"{self.template_name}#roles_row",
             self.get_context_data(*args, **kwargs),
         )
+
+
+class HTMXLogoutView(LogoutView):
+    def post(self, *args, **kwargs):
+        response = super().post(*args, **kwargs)
+        if isinstance(response, HttpResponseRedirect):
+            return hx_redirect(self.request, response.url)
+        return response

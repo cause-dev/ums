@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views import (
+    HTMXLogoutView,
     PermissionDeniedView,
     ProfileView,
     RolesView,
@@ -36,4 +37,5 @@ urlpatterns = [
     ),
     path("roles/", RolesView.as_view(), name="user_roles"),
     path("roles/<int:pk>/update/", UpdateRoleView.as_view(), name="user_role_update"),
+    path("account/logout/", HTMXLogoutView.as_view(), name="logout"),
 ]

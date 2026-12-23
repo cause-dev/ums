@@ -32,14 +32,16 @@
             </dl>
         </div>
 
-        <a
-            href="#"
+        <button
+            hx-post="{% url "logout" %}"
             class="
-                um:bg-destructive/15 um:text-destructive/90 um:hover:bg-destructive/30 um:flex um:h-12 um:w-full
-                um:items-center um:justify-center um:rounded-full
-                um:font-medium um:no-underline um:duration-300
+                um:bg-destructive/15 um:text-destructive/90 um:hover:bg-destructive/30
+                um:flex um:h-12 um:w-full um:items-center um:justify-center
+                um:rounded-full um:font-medium um:duration-300
             "
-        >Sign Out</a>
+        >
+            Sign Out
+        </button>
 
         <!--<div class="um:space-y-2">
             <div class="um:px-1">
