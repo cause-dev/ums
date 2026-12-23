@@ -135,7 +135,7 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
 
         partial_template = {
             "display": f"{self.template_name}#field_display",
-            "edit": f"{self.template_name}#field-form",
+            "edit": f"{self.template_name}#field_form",
         }
 
         if is_active_field:
@@ -149,15 +149,19 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
         return partial_template
 
     def get_context_data(self, *args, **kwargs):
-        context = super().get_context_data(*args, **kwargs)
         field_name = get_field_name(
-            field_name=self.kwargs.get("field_name"),
+            field_name=self.kwargs.get("field_name", ""),
             user=cast(User, self.request.user),
             target=self.object,
         )
-        context["field_name"] = field_name
-        context["field_value"] = getattr(self.object, field_name)
-        return context
+        field = self.object._meta.get_field(field_name)
+
+        return super().get_context_data(
+            field_name=field_name,
+            value=getattr(self.object, field_name),
+            label=field.verbose_name.title(),
+            **kwargs,
+        )
 
     def post(self, request, *args, **kwargs):
         self.object = cast(User, self.get_object())
@@ -172,7 +176,7 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
             fields=[field_name],
         )
         form_data = {
-            field_name: request.POST.get("value", ""),
+            field_name: request.POST.get(field_name, ""),
         }
 
         form = form_class(data=form_data, instance=self.object)
