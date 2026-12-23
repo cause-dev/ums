@@ -16,18 +16,7 @@
             <div class="um:text-fg um:mb-2 um:text-[13px] um:font-bold">Account Details</div>
             <dl class="um:bg-card um:border-card-border um:h-43.5 um:w-82 um:rounded-xl um:border">
                 {% for item in profile_fields %}
-                    <div
-                        class="
-                            um:border-card-border um:flex um:items-center um:justify-between um:border-b
-                            um:px-4 um:py-3 um:last:border-b-0
-                        "
-                    >
-                        <div>
-                            <dt class="um:text-muted um:mb-1 um:text-[11px]">{{ item.label }}</dt>
-                            <dd class="um:text-fg um:ml-0 um:text-[14px]">{{ item.value|default:"None" }}</dd>
-                        </div>
-                        <button class="um:text-[11px]">Edit</button>
-                    </div>
+                    {% partial field_display %}
                 {% endfor %}
             </dl>
         </div>
@@ -42,62 +31,30 @@
         >
             Sign Out
         </button>
-
-        <!--<div class="um:space-y-2">
-            <div class="um:px-1">
-                <h2 class="um:text-base-content/50 um:text-xs um:font-semibold um:tracking-wider um:uppercase">
-                    Account Details
-                </h2>
-            </div>
-
-            <div class="um:bg-base-100 um:border-base-300 um:divide-base-300 um:divide-y um:overflow-hidden um:rounded-xl um:border um:shadow-xs">
-                {% with field_name="display_name" field_label="Name" field_value=object.display_name label="Display Name" %}
-                    {% partial field-display %}
-                {% endwith %}
-
-                {% with field_name="username" field_label="Username" field_value=object.username label="Username" %}
-                    {% partial field-display %}
-                {% endwith %}
-
-                {% with field_name="email" field_label="Email" field_value=object.email label="Email" %}
-                    {% partial field-display %}
-                {% endwith %}
-            </div>
-        </div>-->
     </div>
 
-    {% partialdef field-display %}
+    {% partialdef field_display %}
         <div
             hx-target="this"
             hx-swap="outerHTML"
-            class="um:hover:bg-base-200/40 um:flex um:items-center um:justify-between um:gap-4 um:px-4 um:py-3.5 um:transition-colors"
+            class="
+                um:border-card-border um:flex um:items-center um:justify-between um:border-b
+                um:px-4 um:py-3 um:last:border-b-0
+            "
         >
-            <div class="um:min-w-0">
-                <div class="um:text-base-content/55 um:text-xs um:font-medium">
-                    {{ label }}
-                </div>
-                <div class="um:text-base-content um:mt-0.5 um:truncate um:text-sm um:font-semibold">
-                    {{ field_value|default:"Not set" }}
-                </div>
+            <div>
+                <dt class="um:text-muted um:mb-1 um:text-[11px]">{{ item.label }}</dt>
+                <dd class="um:text-fg um:ml-0 um:text-[14px]">{{ item.value|default:"None" }}</dd>
             </div>
-
             <button
                 type="button"
-                hx-get="{% url 'user_input_field' object.pk field_name %}"
-                class="um:btn um:btn-ghost um:btn-sm um:text-base-content/75 um:hover:text-base-content um:shrink-0 um:rounded-lg"
+                hx-get="{% url 'user_input_field' object.pk item.field_name %}"
+                class="um:text-[11px]"
             >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="um:size-3.5"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                >
-                    <path d="M2.695 14.763l-1.262 3.154a.5.5 0 00.65.65l3.155-1.262a4 4 0 001.343-.885L17.5 5.5a2.121 2.121 0 00-3-3L3.58 13.42a4 4 0 00-.885 1.343z" />
-                </svg>
                 Edit
             </button>
         </div>
-    {% endpartialdef field-display %}
+    {% endpartialdef field_display %}
 
     {% partialdef field-form %}
         <form

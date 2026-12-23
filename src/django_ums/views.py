@@ -41,12 +41,12 @@ class ProfileView(LoginRequiredMixin, DetailView):
             profile_fields.append(
                 {
                     "label": field.verbose_name.title(),
+                    "field_name": field_name,
                     "value": getattr(user, field_name),
                 }
             )
 
         context["profile_fields"] = profile_fields
-        print(context, flush=True)
         return context
 
 
