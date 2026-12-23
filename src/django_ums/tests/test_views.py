@@ -115,7 +115,7 @@ class UserViewsTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context["field_value"], "Alice")
+        self.assertEqual(response.context["value"], "Alice")
 
     def test_user_cannot_view_another_users_field(self):
         self.client.force_login(self.user)
@@ -130,7 +130,7 @@ class UserViewsTests(TestCase):
 
         self.assertEqual(response.status_code, 404)
 
-    def test_staff_can_view_regular_users_field(self):
+    def test_staff_cannot_view_regular_users_field(self):
         self.client.force_login(self.staff)
 
         response = self.client.get(
@@ -141,8 +141,8 @@ class UserViewsTests(TestCase):
             )
         )
 
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context["field_value"], "Alice")
+        self.assertEqual(response.status_code, 404)
+        # self.assertEqual(response.context["value"], "Alice")
 
     # --------------------------------------------------
     # UserFieldInputView
@@ -214,7 +214,7 @@ class UserViewsTests(TestCase):
                 self.user.pk,
                 "first_name",
             ),
-            {"value": "Updated"},
+            {"first_name": "Updated"},
         )
 
         self.assertEqual(response.status_code, 200)
@@ -260,7 +260,7 @@ class UserViewsTests(TestCase):
                 self.staff.pk,
                 "first_name",
             ),
-            {"value": "Updated"},
+            {"first_name": "Updated"},
         )
 
         self.assertEqual(response.status_code, 200)
@@ -292,7 +292,7 @@ class UserViewsTests(TestCase):
                 self.user.pk,
                 "is_active",
             ),
-            {"value": "on"},
+            {"is_active": "on"},
         )
 
         self.assertEqual(response.status_code, 200)

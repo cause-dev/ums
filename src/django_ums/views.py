@@ -64,7 +64,7 @@ class UserFieldView(LoginRequiredMixin, DetailView):
         data = get_user_list(queryset=qs, user=user)
         return data
 
-    def get_context_data(self, *args, **kwargs):
+    def get_context_data(self, **kwargs):
         field_name = get_field_name(
             field_name=self.kwargs.get("field_name", ""),
             user=cast(User, self.request.user),
