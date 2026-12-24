@@ -12,7 +12,7 @@
     </head>
     <body
         hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
-        class="um:bg-base-200 um:m-0 um:flex um:min-h-dvh um:flex-col um:p-0"
+        class="um:bg-bg um:m-0 um:flex um:min-h-dvh um:flex-col um:p-0"
     >
         {% block message %}
             <div role="alert" class="um:alert um:alert-warning um:hidden">
@@ -35,7 +35,7 @@
                 </button>
             </div>
         {% endblock message %}
-        <main class="um:row-2 um:bg-bg um:col-start-2 um:flex um:flex-1 um:items-center um:justify-center um:px-2">
+        <main class="um:row-2 um:bg-bg um:col-start-2 um:flex um:flex-1 um:justify-center um:px-4 um:py-8 um:sm:items-center">
             {% block content %} {% endblock %}
         </main>
     </body>

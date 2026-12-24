@@ -20,7 +20,6 @@
     --um-font-weight-semibold: 600;
     --um-font-weight-bold: 700;
     --um-tracking-tight: -0.025em;
-    --um-tracking-wider: 0.05em;
     --um-radius-lg: 0.5rem;
     --um-radius-xl: 0.75rem;
     --um-radius-3xl: 1.5rem;
@@ -307,31 +306,6 @@
         border-color: GrayText;
       }
     }
-  }
-  @layer daisyui.l1.l2.l3 {
-    .um\:validator-hint {
-      visibility: hidden;
-      margin-top: calc(0.25rem * 2);
-      font-size: 0.75rem;
-    }
-  }
-  :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"]))) ~ .um\:validator-hint {
-    display: revert-layer;
-  }
-  @layer daisyui.l1.l2 {
-    :is(.um\:validator:user-valid, .um\:validator:has(:user-valid)), :is(.um\:validator:user-valid, .um\:validator:has(:user-valid)):focus, :is(.um\:validator:user-valid, .um\:validator:has(:user-valid)):checked, :is(.um\:validator:user-valid, .um\:validator:has(:user-valid))[aria-checked="true"], :is(.um\:validator:user-valid, .um\:validator:has(:user-valid)):focus-within {
-      --input-color: var(--color-success);
-    }
-    :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"]))), :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"]))):focus, :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"]))):checked, :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"])))[aria-checked="true"], :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"]))):focus-within {
-      --input-color: var(--color-error);
-    }
-    :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"]))) ~ .um\:validator-hint {
-      visibility: visible;
-      color: var(--color-error);
-    }
-  }
-  :is(.um\:validator:user-invalid, .um\:validator:has(:user-invalid), .um\:validator[aria-invalid]:not([aria-invalid="false"]), .um\:validator:has([aria-invalid]:not([aria-invalid="false"]))) ~ .um\:validator-hint {
-    display: revert-layer;
   }
   @layer daisyui.l1.l2.l3 {
     .um\:toggle {
@@ -818,9 +792,6 @@
   .um\:mx-auto {
     margin-inline: auto;
   }
-  .um\:mt-0\.5 {
-    margin-top: calc(var(--um-spacing) * 0.5);
-  }
   .um\:mt-1 {
     margin-top: var(--um-spacing);
   }
@@ -839,8 +810,14 @@
   .um\:mb-6 {
     margin-bottom: calc(var(--um-spacing) * 6);
   }
-  .um\:mb-16 {
-    margin-bottom: calc(var(--um-spacing) * 16);
+  .um\:mb-7 {
+    margin-bottom: calc(var(--um-spacing) * 7);
+  }
+  .um\:mb-8 {
+    margin-bottom: calc(var(--um-spacing) * 8);
+  }
+  .um\:mb-\[8px\] {
+    margin-bottom: 8px;
   }
   .um\:ml-0 {
     margin-left: 0px;
@@ -912,13 +889,21 @@
   .um\:hidden {
     display: none;
   }
-  .um\:size-3\.5 {
-    width: calc(var(--um-spacing) * 3.5);
-    height: calc(var(--um-spacing) * 3.5);
+  .um\:size-4 {
+    width: calc(var(--um-spacing) * 4);
+    height: calc(var(--um-spacing) * 4);
   }
-  .um\:size-11 {
-    width: calc(var(--um-spacing) * 11);
-    height: calc(var(--um-spacing) * 11);
+  .um\:size-5 {
+    width: calc(var(--um-spacing) * 5);
+    height: calc(var(--um-spacing) * 5);
+  }
+  .um\:size-6 {
+    width: calc(var(--um-spacing) * 6);
+    height: calc(var(--um-spacing) * 6);
+  }
+  .um\:size-9 {
+    width: calc(var(--um-spacing) * 9);
+    height: calc(var(--um-spacing) * 9);
   }
   .um\:size-20 {
     width: calc(var(--um-spacing) * 20);
@@ -939,17 +924,17 @@
   .um\:h-12 {
     height: calc(var(--um-spacing) * 12);
   }
-  .um\:h-43\.5 {
-    height: calc(var(--um-spacing) * 43.5);
-  }
-  .um\:h-\[1em\] {
-    height: 1em;
-  }
   .um\:min-h-dvh {
     min-height: 100dvh;
   }
+  .um\:w-2\/5 {
+    width: calc(2 / 5 * 100%);
+  }
   .um\:w-3\.5 {
     width: calc(var(--um-spacing) * 3.5);
+  }
+  .um\:w-3\/5 {
+    width: calc(3 / 5 * 100%);
   }
   .um\:w-4 {
     width: calc(var(--um-spacing) * 4);
@@ -963,11 +948,17 @@
   .um\:w-82 {
     width: calc(var(--um-spacing) * 82);
   }
+  .um\:w-90 {
+    width: calc(var(--um-spacing) * 90);
+  }
   .um\:w-full {
     width: 100%;
   }
   .um\:max-w-3xl {
     max-width: var(--um-container-3xl);
+  }
+  .um\:max-w-90 {
+    max-width: calc(var(--um-spacing) * 90);
   }
   .um\:max-w-96 {
     max-width: calc(var(--um-spacing) * 96);
@@ -1005,9 +996,6 @@
   .um\:items-start {
     align-items: flex-start;
   }
-  .um\:items-stretch {
-    align-items: stretch;
-  }
   .um\:justify-between {
     justify-content: space-between;
   }
@@ -1043,16 +1031,6 @@
     margin-block-start: calc(var(--um-spacing) * var(--tw-space-y-reverse));
     margin-block-end: calc(var(--um-spacing) * calc(1 - var(--tw-space-y-reverse)));
   }
-  :where(.um\:space-y-2 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--um-spacing) * 2) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--um-spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
-  }
-  :where(.um\:space-y-2\.5 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--um-spacing) * 2.5) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--um-spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
-  }
   :where(.um\:space-y-6 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--um-spacing) * 6) * var(--tw-space-y-reverse));
@@ -1070,6 +1048,12 @@
   }
   :where(.um\:divide-card-border > :not(:last-child)) {
     border-color: var(--um-color-card-border);
+  }
+  :where(.um\:divide-primary > :not(:last-child)) {
+    border-color: var(--um-color-primary);
+  }
+  .um\:justify-self-end {
+    justify-self: flex-end;
   }
   .um\:truncate {
     overflow: hidden;
@@ -1140,12 +1124,6 @@
       background-image: none;
     }
   }
-  .um\:border-accent\/60 {
-    border-color: var(--color-accent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-accent) 60%, transparent);
-    }
-  }
   .um\:border-base-300 {
     border-color: var(--color-base-300);
   }
@@ -1154,6 +1132,12 @@
   }
   .um\:border-primary {
     border-color: var(--um-color-primary);
+  }
+  .um\:border-primary\/20 {
+    border-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--um-color-primary) 20%, transparent);
+    }
   }
   .um\:border-primary\/60 {
     border-color: var(--um-color-primary);
@@ -1167,20 +1151,11 @@
   .um\:bg-base-200 {
     background-color: var(--color-base-200);
   }
-  .um\:bg-base-200\/50 {
-    background-color: var(--color-base-200);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-base-200) 50%, transparent);
-    }
-  }
   .um\:bg-bg {
     background-color: var(--um-color-bg);
   }
   .um\:bg-card {
     background-color: var(--um-color-card);
-  }
-  .um\:bg-destructive {
-    background-color: var(--um-color-destructive);
   }
   .um\:bg-destructive\/15 {
     background-color: var(--um-color-destructive);
@@ -1188,30 +1163,23 @@
       background-color: color-mix(in oklab, var(--um-color-destructive) 15%, transparent);
     }
   }
+  .um\:bg-muted {
+    background-color: var(--um-color-muted);
+  }
   .um\:bg-primary {
     background-color: var(--um-color-primary);
   }
   .um\:bg-transparent {
     background-color: transparent;
   }
-  @layer daisyui.l1.l2.l3 {
-    .um\:btn-ghost {
-      --btn-bg: #0000;
-      color: var(--btn-rest-fg, var(--btn-color, var(--color-base-content, currentColor)));
-      --btn-border: #0000;
-      background-image: none;
-      --btn-inset: 0 0 0 0 oklch(0% 0 0/0);
-      --btn-shadow: 0 0 0 0 oklch(0% 0 0/0);
-    }
+  .um\:fill-muted {
+    fill: var(--um-color-muted);
   }
   .um\:stroke-current {
     stroke: currentcolor;
   }
   .um\:p-0 {
     padding: 0px;
-  }
-  .um\:px-1 {
-    padding-inline: var(--um-spacing);
   }
   .um\:px-2 {
     padding-inline: calc(var(--um-spacing) * 2);
@@ -1222,6 +1190,12 @@
   .um\:px-4 {
     padding-inline: calc(var(--um-spacing) * 4);
   }
+  .um\:py-0 {
+    padding-block: 0px;
+  }
+  .um\:py-1 {
+    padding-block: var(--um-spacing);
+  }
   .um\:py-2 {
     padding-block: calc(var(--um-spacing) * 2);
   }
@@ -1230,6 +1204,9 @@
   }
   .um\:py-3\.5 {
     padding-block: calc(var(--um-spacing) * 3.5);
+  }
+  .um\:py-6 {
+    padding-block: calc(var(--um-spacing) * 6);
   }
   .um\:py-8 {
     padding-block: calc(var(--um-spacing) * 8);
@@ -1277,6 +1254,9 @@
   .um\:text-\[11px\] {
     font-size: 11px;
   }
+  .um\:text-\[12px\] {
+    font-size: 12px;
+  }
   .um\:text-\[13px\] {
     font-size: 13px;
   }
@@ -1285,6 +1265,9 @@
   }
   .um\:text-\[22px\] {
     font-size: 22px;
+  }
+  .um\:text-\[24px\] {
+    font-size: 24px;
   }
   .um\:font-bold {
     --tw-font-weight: var(--um-font-weight-bold);
@@ -1302,19 +1285,12 @@
     --tw-tracking: var(--um-tracking-tight);
     letter-spacing: var(--um-tracking-tight);
   }
-  .um\:tracking-wider {
-    --tw-tracking: var(--um-tracking-wider);
-    letter-spacing: var(--um-tracking-wider);
-  }
   @layer daisyui.l1.l2 {
     .um\:alert-warning {
       color: var(--color-warning-content);
       --alert-border-color: var(--color-warning);
       --alert-color: var(--color-warning);
     }
-  }
-  .um\:text-accent {
-    color: var(--color-accent);
   }
   .um\:text-base-content {
     color: var(--color-base-content);
@@ -1343,18 +1319,6 @@
       color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
     }
   }
-  .um\:text-base-content\/70 {
-    color: var(--color-base-content);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-    }
-  }
-  .um\:text-base-content\/75 {
-    color: var(--color-base-content);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
-    }
-  }
   .um\:text-base-content\/80 {
     color: var(--color-base-content);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1367,37 +1331,10 @@
       color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
     }
   }
-  .um\:text-destructive {
-    color: var(--um-color-destructive);
-  }
-  .um\:text-destructive\/15 {
-    color: var(--um-color-destructive);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--um-color-destructive) 15%, transparent);
-    }
-  }
-  .um\:text-destructive\/30 {
-    color: var(--um-color-destructive);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--um-color-destructive) 30%, transparent);
-    }
-  }
-  .um\:text-destructive\/50 {
-    color: var(--um-color-destructive);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--um-color-destructive) 50%, transparent);
-    }
-  }
   .um\:text-destructive\/60 {
     color: var(--um-color-destructive);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--um-color-destructive) 60%, transparent);
-    }
-  }
-  .um\:text-destructive\/75 {
-    color: var(--um-color-destructive);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--um-color-destructive) 75%, transparent);
     }
   }
   .um\:text-destructive\/90 {
@@ -1427,11 +1364,8 @@
   .um\:text-primary {
     color: var(--um-color-primary);
   }
-  .um\:text-primary\/30 {
-    color: var(--um-color-primary);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--um-color-primary) 30%, transparent);
-    }
+  .um\:capitalize {
+    text-transform: capitalize;
   }
   .um\:uppercase {
     text-transform: uppercase;
@@ -1445,6 +1379,14 @@
   .um\:shadow-xs {
     --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .um\:ring-0 {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .um\:outline-0 {
+    outline-style: var(--tw-outline-style);
+    outline-width: 0px;
   }
   .um\:transition-colors {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
@@ -1479,11 +1421,6 @@
       --btn-fg: var(--color-primary-content);
       --btn-soft-bg: initial;
     }
-    .um\:btn-sm {
-      --fontsize: 0.75rem;
-      --btn-p: 0.75rem;
-      --size: calc(var(--size-field, 0.25rem) * 8);
-    }
     .um\:badge-primary {
       --badge-color: var(--color-primary);
       --badge-fg: var(--color-primary-content);
@@ -1496,6 +1433,9 @@
   @layer daisyui.l1.l2 {
     .um\:toggle-accent:checked, .um\:toggle-accent[aria-checked="true"] {
       --input-color: var(--color-accent);
+    }
+    .um\:toggle-primary:checked, .um\:toggle-primary[aria-checked="true"] {
+      --input-color: var(--color-primary);
     }
     .um\:toggle-sm:is([type="checkbox"]), .um\:toggle-sm:has([type="checkbox"]) {
       --size: calc(var(--size-selector, 0.25rem) * 5);
@@ -1516,12 +1456,37 @@
   .um\:focus-within\:z-10:focus-within {
     z-index: 10;
   }
+  .um\:focus-within\:ring-1:focus-within {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .um\:focus-within\:ring-2:focus-within {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .um\:focus-within\:ring-focus:focus-within {
     --tw-ring-color: var(--um-color-focus);
+  }
+  .um\:focus-within\:ring-primary:focus-within {
+    --tw-ring-color: var(--um-color-primary);
+  }
+  .um\:focus-within\:ring-primary\/20:focus-within {
+    --tw-ring-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--um-color-primary) 20%, transparent);
+    }
+  }
+  .um\:focus-within\:ring-primary\/40:focus-within {
+    --tw-ring-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--um-color-primary) 40%, transparent);
+    }
+  }
+  .um\:focus-within\:ring-primary\/70:focus-within {
+    --tw-ring-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--um-color-primary) 70%, transparent);
+    }
   }
   @media (hover: hover) {
     .um\:hover\:bg-base-200\/40:hover {
@@ -1540,17 +1505,6 @@
         background-color: color-mix(in oklab, var(--um-color-destructive) 30%, transparent);
       }
     }
-    .um\:hover\:text-base-content:hover {
-      color: var(--color-base-content);
-    }
-    .um\:hover\:text-destructive\/30:hover {
-      color: var(--um-color-destructive);
-    }
-    @supports (color: color-mix(in lab, red, red)) {
-      .um\:hover\:text-destructive\/30:hover {
-        color: color-mix(in oklab, var(--um-color-destructive) 30%, transparent);
-      }
-    }
     .um\:hover\:text-links-hover:hover {
       color: var(--um-color-links-hover);
     }
@@ -1566,7 +1520,25 @@
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .um\:focus\:ring-2:focus {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .um\:focus\:ring-primary\/70:focus {
+    --tw-ring-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--um-color-primary) 70%, transparent);
+    }
+  }
   .um\:focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .um\:active\:border-none:active {
+    --tw-border-style: none;
+    border-style: none;
+  }
+  .um\:active\:outline-none:active {
     --tw-outline-style: none;
     outline-style: none;
   }
@@ -1579,9 +1551,6 @@
     }
     .um\:sm\:items-center {
       align-items: center;
-    }
-    .um\:sm\:items-start {
-      align-items: flex-start;
     }
     .um\:sm\:rounded-3xl {
       border-radius: var(--um-radius-3xl);
@@ -2015,6 +1984,11 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-duration {
   syntax: "*";
   inherits: false;
@@ -2041,6 +2015,7 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
       --tw-duration: initial;
     }
   }
