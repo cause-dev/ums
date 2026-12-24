@@ -63,14 +63,6 @@
                     <p class="um:mt-1 um:text-xs">Try adjusting your search or status filter.</p>
                 </div>
             {% endfor %}
-            {% for user in users %}
-                {% include "account/partials/user_partials.html#user_row" with user=user %}
-            {% empty %}
-                <div class="um:text-base-content/50 um:py-14 um:text-center">
-                    <p class="um:text-sm um:font-medium">No users found</p>
-                    <p class="um:mt-1 um:text-xs">Try adjusting your search or status filter.</p>
-                </div>
-            {% endfor %}
         </div>
     </div>
 {% endblock content %}
