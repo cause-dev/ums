@@ -132,7 +132,6 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
 
     def get_partial_template(self):
         is_active_field = self.kwargs.get("field_name", "") == "is_active"
-        print("Working", flush=True)
 
         partial_template = {
             "display": f"{self.template_name}#field_display",
@@ -149,7 +148,7 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
 
         return partial_template
 
-    def get_context_data(self, *args, **kwargs):
+    def get_context_data(self, **kwargs):
         field_name = get_field_name(
             field_name=self.kwargs.get("field_name", ""),
             user=cast(User, self.request.user),
@@ -164,7 +163,7 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
             **kwargs,
         )
 
-    def post(self, request, *args, **kwargs):
+    def post(self, request, **kwargs):
         self.object = cast(User, self.get_object())
         field_name = get_field_name(
             field_name=self.kwargs.get("field_name"),
