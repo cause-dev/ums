@@ -24,17 +24,14 @@
             <div class="um:text-muted um:text-[12px]">Last login: {{ user.last_login|default:"Never" }}</div>
         </div>
 
-        {% partialdef user_is_active inline %}
-            <input
-                hx-post="{% url "user_update_field" user.pk "is_active" %}"
-                hx-target="this"
-                name="value"
-                hx-swap="outerHTML"
-                type="checkbox"
-                {% if user.is_active %}checked{% endif %}
-                class="um:toggle um:toggle-sm um:toggle-accent"
-            >
-        {% endpartialdef user_is_active %}
+        <input
+            hx-post="{% url "user_update_field" user.pk "is_active" %}"
+            name="is_active"
+            hx-swap="none"
+            type="checkbox"
+            {% if user.is_active %}checked{% endif %}
+            class="um:toggle um:toggle-sm um:toggle-accent"
+        >
 
         {% if user.actions %}
             <div class="um:flex um:items-center um:gap-1.5">
