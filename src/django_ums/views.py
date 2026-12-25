@@ -3,7 +3,7 @@ from typing import cast
 from allauth.account.views import LogoutView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.forms import modelform_factory
-from django.http import HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.utils.decorators import method_decorator
 from django.views import View
@@ -131,22 +131,10 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
         return data
 
     def get_partial_template(self):
-        is_active_field = self.kwargs.get("field_name", "") == "is_active"
-
-        partial_template = {
+        return {
             "display": f"{self.template_name}#field_display",
             "edit": f"{self.template_name}#field_form",
         }
-
-        if is_active_field:
-            partial_template["display"] = (
-                "account/partials/user_partials.html#user_is_active"
-            )
-            partial_template["edit"] = (
-                "account/partials/user_partials.html#user_is_active"
-            )
-
-        return partial_template
 
     def get_context_data(self, **kwargs):
         field_name = get_field_name(
@@ -154,6 +142,7 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
             user=cast(User, self.request.user),
             target=self.object,
         )
+
         field = self.object._meta.get_field(field_name)
 
         return super().get_context_data(
@@ -193,11 +182,13 @@ class UserFieldUpdateView(LoginRequiredMixin, SingleObjectMixin, View):
 
         self.object = form.save(commit=False)
         self.object.save(update_fields=[field_name])
-        return render(
-            self.request,
-            self.get_partial_template()["display"],
-            self.get_context_data(),
-        )
+        if field_name != "is_active":
+            return render(
+                self.request,
+                self.get_partial_template()["display"],
+                self.get_context_data(),
+            )
+        return HttpResponse("Field updated successfully!")
 
 
 class UserListView(LoginRequiredMixin, ListView):
