@@ -54,7 +54,12 @@
             </select>
         </div>
 
-        <div class="um:bg-card um:border-card-border um:divide-card-border um:w-full um:divide-y um:rounded-xl um:border">
+        <div
+            class="
+                um:bg-card um:border-card-border um:divide-card-border
+                um:w-full um:divide-y um:rounded-xl um:border
+            "
+        >
             {% for user in users %}
                 {% include "account/partials/user_partials.html#user_row" with user=user %}
             {% empty %}
