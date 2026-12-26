@@ -793,6 +793,9 @@
   .um\:mt-1 {
     margin-top: var(--um-spacing);
   }
+  .um\:mb-0 {
+    margin-bottom: 0px;
+  }
   .um\:mb-1 {
     margin-bottom: var(--um-spacing);
   }
@@ -1429,6 +1432,18 @@
     }
     .um\:hover\:ring-primary:hover {
       --tw-ring-color: var(--um-color-primary);
+    }
+  }
+  .um\:focus\:border-primary\/20:focus {
+    border-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--um-color-primary) 20%, transparent);
+    }
+  }
+  .um\:focus\:border-primary\/50:focus {
+    border-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--um-color-primary) 50%, transparent);
     }
   }
   .um\:focus\:ring-0:focus {
