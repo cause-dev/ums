@@ -3,8 +3,6 @@
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
-    --um-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
-    monospace;
     --um-color-white: #fff;
     --um-spacing: 0.25rem;
     --um-container-3xl: 48rem;
@@ -795,6 +793,9 @@
   .um\:mt-1 {
     margin-top: var(--um-spacing);
   }
+  .um\:mb-0 {
+    margin-bottom: 0px;
+  }
   .um\:mb-1 {
     margin-bottom: var(--um-spacing);
   }
@@ -815,9 +816,6 @@
   }
   .um\:mb-8 {
     margin-bottom: calc(var(--um-spacing) * 8);
-  }
-  .um\:mb-\[8px\] {
-    margin-bottom: 8px;
   }
   .um\:ml-0 {
     margin-left: 0px;
@@ -889,17 +887,9 @@
   .um\:hidden {
     display: none;
   }
-  .um\:size-4 {
-    width: calc(var(--um-spacing) * 4);
-    height: calc(var(--um-spacing) * 4);
-  }
   .um\:size-5 {
     width: calc(var(--um-spacing) * 5);
     height: calc(var(--um-spacing) * 5);
-  }
-  .um\:size-6 {
-    width: calc(var(--um-spacing) * 6);
-    height: calc(var(--um-spacing) * 6);
   }
   .um\:size-9 {
     width: calc(var(--um-spacing) * 9);
@@ -947,9 +937,6 @@
   }
   .um\:w-82 {
     width: calc(var(--um-spacing) * 82);
-  }
-  .um\:w-90 {
-    width: calc(var(--um-spacing) * 90);
   }
   .um\:w-full {
     width: 100%;
@@ -1017,9 +1004,6 @@
   .um\:gap-2 {
     gap: calc(var(--um-spacing) * 2);
   }
-  .um\:gap-3 {
-    gap: calc(var(--um-spacing) * 3);
-  }
   .um\:gap-3\.5 {
     gap: calc(var(--um-spacing) * 3.5);
   }
@@ -1048,12 +1032,6 @@
   }
   :where(.um\:divide-card-border > :not(:last-child)) {
     border-color: var(--um-color-card-border);
-  }
-  :where(.um\:divide-primary > :not(:last-child)) {
-    border-color: var(--um-color-primary);
-  }
-  .um\:justify-self-end {
-    justify-self: flex-end;
   }
   .um\:truncate {
     overflow: hidden;
@@ -1130,9 +1108,6 @@
   .um\:border-card-border {
     border-color: var(--um-color-card-border);
   }
-  .um\:border-primary {
-    border-color: var(--um-color-primary);
-  }
   .um\:border-primary\/20 {
     border-color: var(--um-color-primary);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1163,17 +1138,11 @@
       background-color: color-mix(in oklab, var(--um-color-destructive) 15%, transparent);
     }
   }
-  .um\:bg-muted {
-    background-color: var(--um-color-muted);
-  }
   .um\:bg-primary {
     background-color: var(--um-color-primary);
   }
   .um\:bg-transparent {
     background-color: transparent;
-  }
-  .um\:fill-muted {
-    fill: var(--um-color-muted);
   }
   .um\:stroke-current {
     stroke: currentcolor;
@@ -1190,12 +1159,6 @@
   .um\:px-4 {
     padding-inline: calc(var(--um-spacing) * 4);
   }
-  .um\:py-0 {
-    padding-block: 0px;
-  }
-  .um\:py-1 {
-    padding-block: var(--um-spacing);
-  }
   .um\:py-2 {
     padding-block: calc(var(--um-spacing) * 2);
   }
@@ -1204,9 +1167,6 @@
   }
   .um\:py-3\.5 {
     padding-block: calc(var(--um-spacing) * 3.5);
-  }
-  .um\:py-6 {
-    padding-block: calc(var(--um-spacing) * 6);
   }
   .um\:py-8 {
     padding-block: calc(var(--um-spacing) * 8);
@@ -1222,9 +1182,6 @@
   }
   .um\:text-center {
     text-align: center;
-  }
-  .um\:font-mono {
-    font-family: var(--um-font-mono);
   }
   .um\:text-2xl {
     font-size: var(--um-text-2xl);
@@ -1295,12 +1252,6 @@
   .um\:text-base-content {
     color: var(--color-base-content);
   }
-  .um\:text-base-content\/40 {
-    color: var(--color-base-content);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
-    }
-  }
   .um\:text-base-content\/50 {
     color: var(--color-base-content);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1364,9 +1315,6 @@
   .um\:text-primary {
     color: var(--um-color-primary);
   }
-  .um\:capitalize {
-    text-transform: capitalize;
-  }
   .um\:uppercase {
     text-transform: uppercase;
   }
@@ -1379,14 +1327,6 @@
   .um\:shadow-xs {
     --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .um\:ring-0 {
-    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .um\:outline-0 {
-    outline-style: var(--tw-outline-style);
-    outline-width: 0px;
   }
   .um\:transition-colors {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
@@ -1434,9 +1374,6 @@
     .um\:toggle-accent:checked, .um\:toggle-accent[aria-checked="true"] {
       --input-color: var(--color-accent);
     }
-    .um\:toggle-primary:checked, .um\:toggle-primary[aria-checked="true"] {
-      --input-color: var(--color-primary);
-    }
     .um\:toggle-sm:is([type="checkbox"]), .um\:toggle-sm:has([type="checkbox"]) {
       --size: calc(var(--size-selector, 0.25rem) * 5);
     }
@@ -1456,31 +1393,12 @@
   .um\:focus-within\:z-10:focus-within {
     z-index: 10;
   }
-  .um\:focus-within\:ring-1:focus-within {
-    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
   .um\:focus-within\:ring-2:focus-within {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .um\:focus-within\:ring-focus:focus-within {
     --tw-ring-color: var(--um-color-focus);
-  }
-  .um\:focus-within\:ring-primary:focus-within {
-    --tw-ring-color: var(--um-color-primary);
-  }
-  .um\:focus-within\:ring-primary\/20:focus-within {
-    --tw-ring-color: var(--um-color-primary);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-ring-color: color-mix(in oklab, var(--um-color-primary) 20%, transparent);
-    }
-  }
-  .um\:focus-within\:ring-primary\/40:focus-within {
-    --tw-ring-color: var(--um-color-primary);
-    @supports (color: color-mix(in lab, red, red)) {
-      --tw-ring-color: color-mix(in oklab, var(--um-color-primary) 40%, transparent);
-    }
   }
   .um\:focus-within\:ring-primary\/70:focus-within {
     --tw-ring-color: var(--um-color-primary);
@@ -1516,6 +1434,18 @@
       --tw-ring-color: var(--um-color-primary);
     }
   }
+  .um\:focus\:border-primary\/20:focus {
+    border-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--um-color-primary) 20%, transparent);
+    }
+  }
+  .um\:focus\:border-primary\/50:focus {
+    border-color: var(--um-color-primary);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--um-color-primary) 50%, transparent);
+    }
+  }
   .um\:focus\:ring-0:focus {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1531,14 +1461,6 @@
     }
   }
   .um\:focus\:outline-none:focus {
-    --tw-outline-style: none;
-    outline-style: none;
-  }
-  .um\:active\:border-none:active {
-    --tw-border-style: none;
-    border-style: none;
-  }
-  .um\:active\:outline-none:active {
     --tw-outline-style: none;
     outline-style: none;
   }
@@ -1984,11 +1906,6 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
 @property --tw-duration {
   syntax: "*";
   inherits: false;
@@ -2015,7 +1932,6 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
-      --tw-outline-style: solid;
       --tw-duration: initial;
     }
   }
