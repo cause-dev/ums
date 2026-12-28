@@ -1,0 +1,18 @@
+{% partialdef user_list inline %}
+    <div
+        id="user_list"
+        class="
+            um:bg-card um:border-card-border um:divide-card-border
+            um:w-full um:divide-y um:rounded-xl um:border
+        "
+    >
+        {% for user in users %}
+            {% include "account/partials/user_partials.html" %}
+        {% empty %}
+            <div class="um:text-base-content/50 um:py-14 um:text-center">
+                <p class="um:text-sm um:font-medium">No users found</p>
+                <p class="um:mt-1 um:text-xs">Try adjusting your search or status filter.</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endpartialdef user_list %}

@@ -41,6 +41,11 @@
             <select
                 name="status"
                 aria-label="Filter by status"
+                hx-swap="outerHTML"
+                hx-target="#user_list"
+                hx-get="{% url "user_list" %}"
+                hx-push-url="true"
+                hx-trigger="change"
                 class="
                     um:bg-card um:focus:ring-primary/70 um:text-muted
                     um:flex um:w-2/5
@@ -48,26 +53,12 @@
                     um:py-3 um:text-[13px] um:outline-none um:focus:ring-2
                 "
             >
-                <option value="">All Users</option>
+                <option value="all">All Users</option>
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
             </select>
         </div>
 
-        <div
-            class="
-                um:bg-card um:border-card-border um:divide-card-border
-                um:w-full um:divide-y um:rounded-xl um:border
-            "
-        >
-            {% for user in users %}
-                {% include "account/partials/user_partials.html#user_row" with user=user %}
-            {% empty %}
-                <div class="um:text-base-content/50 um:py-14 um:text-center">
-                    <p class="um:text-sm um:font-medium">No users found</p>
-                    <p class="um:mt-1 um:text-xs">Try adjusting your search or status filter.</p>
-                </div>
-            {% endfor %}
-        </div>
+        {% include "account/partials/user_list_partial.html" %}
     </div>
 {% endblock content %}

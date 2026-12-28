@@ -196,13 +196,28 @@ class UserListView(LoginRequiredMixin, ListView):
 
     model = User
     template_name = "account/user_list.html"
+    partial_template_name = "account/partials/user_list_partial.html#user_list"
     context_object_name = "users"
 
     def get_queryset(self):
         qs = super().get_queryset()
         user = self.request.user
         data = get_user_list(qs, user)
+
+        status_filter = self.request.GET.get("status")
+
+        if status_filter and status_filter != "all":
+            if status_filter == "active":
+                return data.filter(is_active=True)
+
+            if status_filter == "inactive":
+                return data.filter(is_active=False)
         return data
+
+    def get_template_names(self):
+        if self.request.headers.get("HX-Request") == "true":
+            return self.partial_template_name
+        return self.template_name
 
 
 class PermissionDeniedView(TemplateView):
@@ -219,10 +234,17 @@ class PermissionDeniedView(TemplateView):
 class RolesView(LoginRequiredMixin, ListView):
     model = User
     template_name = "django_ums/roles/roles.html"
+    partial_template_name = (
+        "django_ums/roles/partials/user_with_roles.html#user_with_roles"
+    )
     context_object_name = "users"
 
     def get_queryset(self):
-        return User.objects.all().prefetch_related("groups")
+        queryset = User.objects.all()
+        role_filter = self.request.GET.get("role_filter")
+        if role_filter and role_filter != "all":
+            return queryset.filter(groups__name=role_filter).prefetch_related("groups")
+        return queryset.prefetch_related("groups")
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
@@ -235,11 +257,17 @@ class RolesView(LoginRequiredMixin, ListView):
             ]
         return context
 
+    def get_template_names(self):
+        if self.request.headers.get("HX-Request") == "true":
+            return self.partial_template_name
+        return self.template_name
+
 
 @method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
 class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
     model = User
     template_name = "django_ums/roles/roles.html"
+    partial_template_name = "django_ums/roles/partials/roles_row.html#roles_row"
     context_object_name = "user"
     object: User
 
@@ -257,16 +285,9 @@ class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
         role_name = request.POST.get("role")
         user_obj = cast(User, self.get_object())
         self.object = assign_role(request.user, role_name, user_obj)
-        print(
-            "POST role:",
-            role_name,
-            "DB groups:",
-            list(self.object.groups.values_list("name", flat=True)),
-            flush=True,
-        )
         return render(
             request,
-            f"{self.template_name}#roles_row",
+            f"{self.partial_template_name}",
             self.get_context_data(*args, **kwargs),
         )
 
