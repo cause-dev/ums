@@ -270,13 +270,6 @@ class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
         role_name = request.POST.get("role")
         user_obj = cast(User, self.get_object())
         self.object = assign_role(request.user, role_name, user_obj)
-        print(
-            "POST role:",
-            role_name,
-            "DB groups:",
-            list(self.object.groups.values_list("name", flat=True)),
-            flush=True,
-        )
         return render(
             request,
             f"{self.partial_template_name}",
