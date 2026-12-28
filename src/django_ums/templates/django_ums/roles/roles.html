@@ -42,7 +42,10 @@
                 name="role_filter"
                 aria-label="Filter by role"
                 hx-swap="outerHTML"
-                hx-target="user_roles"
+                hx-target="#user_roles"
+                hx-get="{% url "user_roles" %}"
+                hx-push-url="true"
+                hx-trigger="change"
                 class="
                     um:bg-card um:focus:ring-primary/70 um:text-muted
                     um:flex um:w-2/5
