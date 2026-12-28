@@ -219,10 +219,15 @@ class PermissionDeniedView(TemplateView):
 class RolesView(LoginRequiredMixin, ListView):
     model = User
     template_name = "django_ums/roles/roles.html"
+    partial_template_name = "django_ums/roles/roles.html#user_with_roles"
     context_object_name = "users"
 
     def get_queryset(self):
-        return User.objects.all().prefetch_related("groups")
+        queryset = User.objects.all()
+        role_filter = self.request.GET.get("role_filter")
+        if role_filter and role_filter != "all":
+            return queryset.filter(groups__name=role_filter).prefetch_related("groups")
+        return queryset.prefetch_related("groups")
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
@@ -234,6 +239,11 @@ class RolesView(LoginRequiredMixin, ListView):
                 if group.name in DEFAULT_ROLE_NAMES
             ]
         return context
+
+    def get_template_names(self):
+        if self.request.headers.get("HX-Request") == "true":
+            return self.partial_template_name
+        return self.template_name
 
 
 @method_decorator(decorator=role_required("Admin", "Manager"), name="dispatch")
