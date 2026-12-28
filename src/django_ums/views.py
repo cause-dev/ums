@@ -219,7 +219,9 @@ class PermissionDeniedView(TemplateView):
 class RolesView(LoginRequiredMixin, ListView):
     model = User
     template_name = "django_ums/roles/roles.html"
-    partial_template_name = "django_ums/roles/roles.html#user_with_roles"
+    partial_template_name = (
+        "django_ums/roles/partials/user_with_roles.html#user_with_roles"
+    )
     context_object_name = "users"
 
     def get_queryset(self):
@@ -250,6 +252,7 @@ class RolesView(LoginRequiredMixin, ListView):
 class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
     model = User
     template_name = "django_ums/roles/roles.html"
+    partial_template_name = "django_ums/roles/partials/roles_row.html#roles_row"
     context_object_name = "user"
     object: User
 
@@ -276,7 +279,7 @@ class UpdateRoleView(LoginRequiredMixin, SingleObjectMixin, View):
         )
         return render(
             request,
-            f"{self.template_name}#roles_row",
+            f"{self.partial_template_name}",
             self.get_context_data(*args, **kwargs),
         )
 
