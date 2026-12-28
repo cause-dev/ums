@@ -41,6 +41,8 @@
             <select
                 name="role_filter"
                 aria-label="Filter by role"
+                hx-swap="outerHTML"
+                hx-target="user_roles"
                 class="
                     um:bg-card um:focus:ring-primary/70 um:text-muted
                     um:flex um:w-2/5
@@ -56,7 +58,10 @@
         </div>
 
         {% partialdef user_with_roles inline %}
-            <div class="um:bg-card um:border-card-border um:divide-card-border um:w-full um:divide-y um:rounded-xl um:border">
+            <div
+                id="user_roles"
+                class="um:bg-card um:border-card-border um:divide-card-border um:w-full um:divide-y um:rounded-xl um:border"
+            >
                 {% for user in users %}
                     {% partialdef roles_row inline %}
                         <div
