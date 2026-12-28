@@ -196,13 +196,28 @@ class UserListView(LoginRequiredMixin, ListView):
 
     model = User
     template_name = "account/user_list.html"
+    partial_template_name = "account/partials/user_list_partial.html#user_list"
     context_object_name = "users"
 
     def get_queryset(self):
         qs = super().get_queryset()
         user = self.request.user
         data = get_user_list(qs, user)
+
+        status_filter = self.request.GET.get("status")
+
+        if status_filter and status_filter != "all":
+            if status_filter == "active":
+                return data.filter(is_active=True)
+
+            if status_filter == "inactive":
+                return data.filter(is_active=False)
         return data
+
+    def get_template_names(self):
+        if self.request.headers.get("HX-Request") == "true":
+            return self.partial_template_name
+        return self.template_name
 
 
 class PermissionDeniedView(TemplateView):
